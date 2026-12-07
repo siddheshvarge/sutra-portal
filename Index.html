@@ -1,0 +1,1598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sutra — Municipal Services Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              200: '#c7d2fe',
+              300: '#a5b4fc',
+              400: '#818cf8',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+      -webkit-font-smoothing: antialiased;
+    }
+    .card-surface {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+    }
+    .tab-btn {
+      position: relative;
+      transition: color 0.15s ease;
+    }
+    .tab-btn.active {
+      color: #4f46e5;
+      font-weight: 600;
+    }
+    .tab-btn.active::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      height: 2px;
+      background-color: #4f46e5;
+      border-radius: 2px 2px 0 0;
+    }
+    .fade-in {
+      animation: fadeIn 0.2s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .pulse-ring {
+      box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.12);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Header -->
+  <header class="bg-white border-b border-slate-200/80 sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <!-- Brand -->
+      <button id="brand-home-btn" type="button" class="flex items-center gap-3 text-left focus:outline-none">
+        <div class="relative w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 flex items-center justify-center shadow-sm">
+          <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 22h18" />
+            <path d="M6 18v-7" />
+            <path d="M10 18v-7" />
+            <path d="M14 18v-7" />
+            <path d="M18 18v-7" />
+            <path d="M12 2 2 7h20Z" />
+          </svg>
+          <span class="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-400 ring-2 ring-white"></span>
+        </div>
+        <div>
+          <div class="text-base font-bold tracking-tight leading-tight">
+            <span class="text-slate-900">Sutra</span>
+          </div>
+          <div class="text-[10px] font-semibold tracking-wider text-slate-400 uppercase">Municipal Services Portal</div>
+        </div>
+      </button>
+
+      <!-- Center District Info -->
+      <div class="hidden md:flex items-center gap-3 text-sm">
+        <span class="inline-flex items-center gap-2 font-medium text-slate-700">
+          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          North District
+        </span>
+        <span class="text-slate-300">|</span>
+        <span class="text-slate-400">City Services</span>
+      </div>
+
+      <!-- Right Actions -->
+      <div class="flex items-center gap-4">
+        <button id="open-help-btn" type="button" class="text-sm font-medium text-slate-500 hover:text-slate-800 transition-colors">
+          Help &amp; support
+        </button>
+        <div class="h-4 w-px bg-slate-200 hidden sm:block"></div>
+        <div class="w-8 h-8 rounded-full bg-indigo-50 border border-indigo-100 flex items-center justify-center text-xs font-semibold text-indigo-600" title="Citizen Services">
+          CS
+        </div>
+      </div>
+    </div>
+
+    <!-- Sub-Navigation Tabs -->
+    <div class="bg-slate-50/70 border-t border-slate-100">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4 overflow-x-auto">
+        <nav class="flex items-center gap-6 sm:gap-8" aria-label="Portal sections">
+          <button type="button" data-tab="submit" class="tab-btn active flex items-center gap-2 py-3.5 text-sm text-slate-500 hover:text-slate-800 whitespace-nowrap">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+              <polyline points="14 2 14 8 20 8" />
+              <line x1="16" y1="13" x2="8" y2="13" />
+              <line x1="16" y1="17" x2="8" y2="17" />
+              <line x1="10" y1="9" x2="8" y2="9" />
+            </svg>
+            Submit Grievance
+          </button>
+
+          <button type="button" data-tab="track" class="tab-btn flex items-center gap-2 py-3.5 text-sm text-slate-500 hover:text-slate-800 whitespace-nowrap">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+            </svg>
+            Track Ticket
+          </button>
+
+          <button type="button" data-tab="dashboard" class="tab-btn flex items-center gap-2 py-3.5 text-sm text-slate-500 hover:text-slate-800 whitespace-nowrap">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="20" x2="18" y2="10" />
+              <line x1="12" y1="20" x2="12" y2="4" />
+              <line x1="6" y1="20" x2="6" y2="14" />
+            </svg>
+            Authority Dashboard
+            <span class="px-1.5 py-0.5 text-[10px] font-semibold tracking-wide uppercase rounded bg-indigo-50 text-indigo-600 border border-indigo-100">Admin</span>
+          </button>
+        </nav>
+
+        <div class="hidden sm:flex items-center gap-2 text-[11px] font-semibold tracking-wider text-slate-400 uppercase whitespace-nowrap">
+          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          Demo Environment
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+    <!-- ==================== TAB 1: SUBMIT GRIEVANCE ==================== -->
+    <section id="view-submit" class="fade-in space-y-6">
+      <!-- Hero Row -->
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <div class="text-[11px] font-semibold tracking-widest text-slate-400 uppercase mb-1.5">Citizen Intake</div>
+          <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">Tell us what needs attention.</h1>
+          <p class="text-sm text-slate-500 mt-1.5">Describe your concern in your own words. Our triage assistant will route it to the right team.</p>
+        </div>
+        <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-xs font-medium text-slate-600 self-start sm:self-auto shadow-xs">
+          <svg class="w-4 h-4 text-emerald-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            <path d="m9 12 2 2 4-4" />
+          </svg>
+          Secure &amp; confidential
+        </div>
+      </div>
+
+      <!-- Two-Column Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Left Form Card -->
+        <div class="lg:col-span-7 card-surface p-6 sm:p-7 space-y-6">
+          <div class="flex items-start justify-between gap-4">
+            <div>
+              <div class="text-[11px] font-semibold tracking-widest text-slate-400 uppercase">01 &middot; Your Concern</div>
+              <h2 class="text-lg font-semibold text-slate-900 mt-0.5">Describe the issue</h2>
+            </div>
+            <span class="text-xs font-medium text-slate-400">Required <span class="text-rose-500">*</span></span>
+          </div>
+
+          <!-- Textarea -->
+          <div>
+            <textarea
+              id="issue-input"
+              rows="5"
+              maxlength="1000"
+              placeholder="What happened? Where is it happening? Include any details that could help our team respond..."
+              class="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-800 placeholder:text-slate-400 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/15 focus:outline-none transition resize-y"
+            ></textarea>
+            <div class="mt-2 flex items-center justify-between text-xs text-slate-400">
+              <span>Be specific about the location and impact.</span>
+              <span id="char-count">0/1,000</span>
+            </div>
+          </div>
+
+          <!-- Sample Complaints -->
+          <div class="rounded-xl bg-slate-50/90 border border-slate-200/70 p-4">
+            <div class="flex items-center gap-1.5 text-[11px] font-semibold tracking-wider text-slate-500 uppercase mb-3">
+              <svg class="w-3.5 h-3.5 text-indigo-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z" />
+              </svg>
+              Try a sample complaint
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" data-sample="water" class="sample-btn inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-white border border-slate-200 hover:border-indigo-300 hover:bg-indigo-50/40 text-xs font-medium text-slate-700 transition">
+                <svg class="w-3.5 h-3.5 text-indigo-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1" />
+                  <path d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1" />
+                  <path d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1" />
+                </svg>
+                Urgent infrastructure &middot; water leak
+              </button>
+              <button type="button" data-sample="billing" class="sample-btn inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-white border border-slate-200 hover:border-indigo-300 hover:bg-indigo-50/40 text-xs font-medium text-slate-700 transition">
+                <svg class="w-3.5 h-3.5 text-indigo-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect width="16" height="20" x="4" y="2" rx="2" />
+                  <path d="M9 14l2 2 4-4" />
+                </svg>
+                Billing &middot; service delay
+              </button>
+              <button type="button" data-sample="sanitation" class="sample-btn inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-white border border-slate-200 hover:border-indigo-300 hover:bg-indigo-50/40 text-xs font-medium text-slate-700 transition">
+                <svg class="w-3.5 h-3.5 text-indigo-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z" />
+                  <line x1="12" y1="9" x2="12" y2="13" />
+                  <line x1="12" y1="17" x2="12.01" y2="17" />
+                </svg>
+                Safety &middot; sanitation
+              </button>
+            </div>
+          </div>
+
+          <!-- Voice & Evidence Row -->
+          <div class="flex flex-wrap items-center gap-3">
+            <button id="voice-btn" type="button" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs font-medium text-slate-700 transition">
+              <svg class="w-4 h-4 text-slate-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
+                <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+                <line x1="12" y1="19" x2="12" y2="22" />
+              </svg>
+              <span id="voice-label">Voice input</span>
+              <span class="px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide rounded bg-slate-100 text-slate-500">Simulated</span>
+            </button>
+
+            <label id="dropzone" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-dashed border-slate-300 bg-white hover:border-indigo-400 hover:bg-indigo-50/30 text-xs font-medium text-slate-600 cursor-pointer transition">
+              <svg class="w-4 h-4 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48" />
+              </svg>
+              <span id="evidence-label">Add evidence &middot; drop a file here</span>
+              <input id="evidence-input" type="file" class="hidden" accept="image/*,.pdf,.txt" />
+            </label>
+          </div>
+
+          <hr class="border-slate-100" />
+
+          <!-- Location Select -->
+          <div>
+            <label for="location-select" class="block text-[11px] font-semibold tracking-wider text-slate-500 uppercase mb-2">
+              Location <span class="text-rose-500">*</span>
+            </label>
+            <div class="relative">
+              <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+                  <circle cx="12" cy="10" r="3" />
+                </svg>
+              </span>
+              <select id="location-select" class="w-full appearance-none rounded-xl border border-slate-200 bg-white pl-10 pr-10 py-3 text-sm font-medium text-slate-800 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/15 focus:outline-none">
+                <option value="Ward 08 · North District">Ward 08 &middot; North District</option>
+                <option value="Ward 03 · East District">Ward 03 &middot; East District</option>
+                <option value="Ward 05 · West District">Ward 05 &middot; West District</option>
+                <option value="Ward 11 · Central District">Ward 11 &middot; Central District</option>
+              </select>
+              <span class="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m6 9 6 6 6-6" />
+                </svg>
+              </span>
+            </div>
+          </div>
+
+          <!-- Preview Status & Analyze -->
+          <div class="flex items-center justify-between text-xs pt-1">
+            <span class="inline-flex items-center gap-2 text-slate-500">
+              <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+              Preview updates as you type
+            </span>
+            <button id="analyze-btn" type="button" class="inline-flex items-center gap-1 font-semibold text-indigo-600 hover:text-indigo-700 transition">
+              Analyze with AI
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14" /><path d="m12 5 7 7-7 7" />
+              </svg>
+            </button>
+          </div>
+
+          <!-- Submit CTA -->
+          <div class="space-y-3">
+            <button id="submit-btn" type="button" class="w-full py-3.5 px-5 rounded-xl bg-indigo-300 text-white font-semibold text-sm flex items-center justify-center gap-2 transition cursor-not-allowed" disabled>
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m22 2-7 20-4-9-9-4Z" /><path d="M22 2 11 13" />
+              </svg>
+              Submit &amp; Generate Ticket ID
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14" /><path d="m12 5 7 7-7 7" />
+              </svg>
+            </button>
+            <div class="flex items-center justify-center gap-1.5 text-[11px] text-slate-400">
+              <svg class="w-3.5 h-3.5 text-emerald-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                <path d="m9 12 2 2 4-4" />
+              </svg>
+              Your information is only shared with the team responsible for resolving this issue.
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: AI Preview & Support Card -->
+        <div class="lg:col-span-5 space-y-4">
+          <div class="card-surface p-6 space-y-5">
+            <div class="flex items-start justify-between gap-3">
+              <div class="flex items-start gap-3">
+                <div class="w-10 h-10 rounded-xl bg-indigo-50 border border-indigo-100 flex items-center justify-center text-indigo-600 shrink-0">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z" />
+                  </svg>
+                </div>
+                <div>
+                  <div class="flex items-center gap-2">
+                    <span class="text-[11px] font-semibold tracking-wider text-slate-400 uppercase">Sutra AI</span>
+                    <span class="px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide rounded bg-indigo-50 text-indigo-600">Preview</span>
+                  </div>
+                  <h2 class="text-base font-semibold text-slate-900 mt-0.5">Smart triage preview</h2>
+                </div>
+              </div>
+              <span class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-600">
+                <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                Live
+              </span>
+            </div>
+
+            <p class="text-xs text-slate-500">A transparent estimate based on the concern details.</p>
+
+            <!-- Empty State -->
+            <div id="preview-empty" class="py-12 px-4 text-center space-y-4">
+              <div class="w-12 h-12 rounded-2xl bg-indigo-50 border border-indigo-100 flex items-center justify-center text-indigo-600 mx-auto">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z" />
+                </svg>
+              </div>
+              <div class="space-y-1.5 max-w-xs mx-auto">
+                <h3 class="text-sm font-semibold text-slate-900">Your triage preview will appear here</h3>
+                <p class="text-xs text-slate-500 leading-relaxed">Start with a description, or choose one of the sample complaints to see how the assistant routes an issue.</p>
+              </div>
+              <div class="flex items-center justify-center gap-2 text-[11px] text-slate-400 pt-2">
+                <span class="w-5 h-5 rounded-full bg-slate-100 text-slate-500 font-semibold inline-flex items-center justify-center">1</span>
+                <span>Describe the issue</span>
+                <span>&rarr;</span>
+                <span class="w-5 h-5 rounded-full bg-slate-100 text-slate-500 font-semibold inline-flex items-center justify-center">2</span>
+                <span>Review the estimate</span>
+              </div>
+            </div>
+
+            <!-- Active Live Preview -->
+            <div id="preview-active" class="hidden space-y-4 fade-in">
+              <div class="rounded-xl bg-slate-50 border border-slate-200/80 p-4 space-y-3">
+                <div class="flex items-center justify-between">
+                  <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Detected Category</span>
+                  <span id="prev-confidence" class="text-[11px] font-semibold text-emerald-600 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full">96% confidence</span>
+                </div>
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span id="prev-category" class="text-base font-bold text-slate-900">Water Supply</span>
+                  <span id="prev-priority-badge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200">
+                    <span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span>
+                    Critical
+                  </span>
+                </div>
+                <p id="prev-rationale" class="text-xs text-slate-600 leading-relaxed"></p>
+              </div>
+
+              <div class="grid grid-cols-2 gap-3">
+                <div class="rounded-xl border border-slate-200 p-3.5">
+                  <div class="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Assigned Team</div>
+                  <div id="prev-team" class="text-xs font-semibold text-slate-800 mt-1">Municipal Water Works</div>
+                </div>
+                <div class="rounded-xl border border-slate-200 p-3.5">
+                  <div class="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Target SLA</div>
+                  <div id="prev-sla" class="text-xs font-semibold text-slate-800 mt-1">1 hour response</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Need Help Card -->
+          <button id="support-card-btn" type="button" class="w-full card-surface p-4 flex items-center justify-between gap-4 hover:border-slate-300 transition text-left">
+            <div class="flex items-center gap-3.5">
+              <div class="w-10 h-10 rounded-xl bg-emerald-50 border border-emerald-100 flex items-center justify-center text-emerald-600 shrink-0">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3" />
+                </svg>
+              </div>
+              <div>
+                <div class="text-xs font-semibold text-slate-900">Need help submitting?</div>
+                <div class="text-xs text-slate-500 mt-0.5">Call the Civic Support Desk</div>
+                <div class="text-xs text-slate-400 mt-0.5"><strong class="text-slate-700 font-semibold">311</strong> &middot; Monday&ndash;Saturday, 8am&ndash;6pm</div>
+              </div>
+            </div>
+            <svg class="w-4 h-4 text-slate-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14" /><path d="m12 5 7 7-7 7" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: TRACK TICKET ==================== -->
+    <section id="view-track" class="hidden fade-in space-y-6">
+      <div>
+        <div class="text-[11px] font-semibold tracking-widest text-slate-400 uppercase mb-1.5">Citizen Services</div>
+        <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">Follow your request.</h1>
+        <p class="text-sm text-slate-500 mt-1.5">Stay informed at every step, from first report to final resolution.</p>
+      </div>
+
+      <!-- Search Card -->
+      <div class="card-surface p-6 space-y-4">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-indigo-50 border border-indigo-100 flex items-center justify-center text-indigo-600 shrink-0">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" />
+            </svg>
+          </div>
+          <div>
+            <h2 class="text-sm font-semibold text-slate-900">Find a grievance ticket</h2>
+            <p class="text-xs text-slate-500">Enter the ID from your confirmation message.</p>
+          </div>
+        </div>
+
+        <form id="track-search-form" class="flex flex-col sm:flex-row gap-3">
+          <div class="relative flex-1">
+            <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" />
+              </svg>
+            </span>
+            <input
+              id="track-search-input"
+              type="text"
+              value="GRV-2026-841"
+              placeholder="e.g. GRV-2026-841"
+              class="w-full rounded-xl border border-slate-200 bg-white pl-10 pr-4 py-2.5 text-sm text-slate-800 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/15 focus:outline-none"
+            />
+          </div>
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold inline-flex items-center justify-center gap-2 transition shrink-0">
+            Find ticket
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14" /><path d="m12 5 7 7-7 7" />
+            </svg>
+          </button>
+        </form>
+
+        <div class="flex flex-wrap items-center gap-2 pt-1">
+          <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mr-1">Recent Tickets</span>
+          <div id="recent-tickets-pills" class="flex flex-wrap gap-2"></div>
+        </div>
+      </div>
+
+      <!-- Ticket Details Container -->
+      <div id="track-ticket-details" class="space-y-6"></div>
+    </section>
+
+    <!-- ==================== TAB 3: AUTHORITY DASHBOARD ==================== -->
+    <section id="view-dashboard" class="hidden fade-in space-y-6">
+      <!-- Header -->
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <div class="text-[11px] font-semibold tracking-widest text-slate-400 uppercase mb-1.5">Operations Center</div>
+          <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">Good morning, team.</h1>
+          <p class="text-sm text-slate-500 mt-1.5">A live view of community concerns across the municipality.</p>
+        </div>
+        <div class="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-xs font-medium text-slate-600 self-start sm:self-auto">
+          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          <span>Live overview</span>
+          <span class="text-slate-300">|</span>
+          <span class="text-slate-500">Dec 07, 2026</span>
+        </div>
+      </div>
+
+      <!-- KPI Cards -->
+      <div id="kpi-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+
+      <!-- Charts Row -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Category Breakdown -->
+        <div class="card-surface p-6 space-y-5">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <div class="text-[11px] font-semibold tracking-wider text-slate-400 uppercase">Incoming Requests</div>
+              <h2 class="text-base font-semibold text-slate-900 mt-0.5">Tickets by category</h2>
+            </div>
+            <select id="cat-chart-scope" class="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-600 focus:outline-none focus:border-indigo-500">
+              <option value="all">All tickets</option>
+              <option value="open">Open only</option>
+            </select>
+          </div>
+          <div id="category-bars" class="space-y-3.5"></div>
+        </div>
+
+        <!-- Urgency Distribution -->
+        <div class="card-surface p-6 space-y-5">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <div class="text-[11px] font-semibold tracking-wider text-slate-400 uppercase">Response Priority</div>
+              <h2 class="text-base font-semibold text-slate-900 mt-0.5">Urgency distribution</h2>
+            </div>
+            <span class="px-2.5 py-1 rounded-lg border border-slate-200 text-xs font-medium text-slate-500">Open tickets</span>
+          </div>
+          <div id="urgency-bars" class="space-y-3.5"></div>
+        </div>
+      </div>
+
+      <!-- Grievance Queue Table -->
+      <div class="card-surface overflow-hidden">
+        <div class="p-6 border-b border-slate-100 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <div class="text-[11px] font-semibold tracking-wider text-slate-400 uppercase">Case Management</div>
+              <div class="flex items-center gap-2.5 mt-0.5">
+                <h2 class="text-base font-semibold text-slate-900">Grievance queue</h2>
+                <span id="queue-count-badge" class="px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-600 text-xs font-semibold">8</span>
+              </div>
+              <p class="text-xs text-slate-500 mt-0.5">Review, assign, and resolve incoming reports.</p>
+            </div>
+            <div class="relative">
+              <button id="queue-actions-btn" type="button" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs font-medium text-slate-700 transition">
+                <svg class="w-3.5 h-3.5 text-slate-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3" />
+                </svg>
+                Queue actions
+                <svg class="w-3.5 h-3.5 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m6 9 6 6 6-6" />
+                </svg>
+              </button>
+              <div id="queue-actions-menu" class="hidden absolute right-0 mt-2 w-48 rounded-xl bg-white border border-slate-200 shadow-lg py-1.5 z-20 text-xs">
+                <button id="export-csv-btn" type="button" class="w-full text-left px-3.5 py-2 hover:bg-slate-50 text-slate-700 font-medium">Export queue as CSV</button>
+                <button id="clear-filters-btn" type="button" class="w-full text-left px-3.5 py-2 hover:bg-slate-50 text-slate-700 font-medium">Reset all filters</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Filter Bar -->
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
+            <div class="md:col-span-6 relative">
+              <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" />
+                </svg>
+              </span>
+              <input id="queue-search" type="text" placeholder="Search by ticket, issue, or ward..." class="w-full rounded-xl border border-slate-200 bg-white pl-10 pr-4 py-2 text-xs text-slate-800 placeholder:text-slate-400 focus:border-indigo-500 focus:outline-none" />
+            </div>
+            <div class="md:col-span-2">
+              <select id="filter-urgency" class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-slate-700 focus:border-indigo-500 focus:outline-none">
+                <option value="all">All urgency</option>
+                <option value="Critical">Critical</option>
+                <option value="High">High</option>
+                <option value="Medium">Medium</option>
+                <option value="Low">Low</option>
+              </select>
+            </div>
+            <div class="md:col-span-2">
+              <select id="filter-category" class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-slate-700 focus:border-indigo-500 focus:outline-none">
+                <option value="all">All categories</option>
+                <option value="Infrastructure">Infrastructure</option>
+                <option value="Sanitation">Sanitation</option>
+                <option value="Water Supply">Water Supply</option>
+                <option value="Public Safety">Public Safety</option>
+                <option value="Billing">Billing</option>
+              </select>
+            </div>
+            <div class="md:col-span-2">
+              <select id="filter-status" class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-slate-700 focus:border-indigo-500 focus:outline-none">
+                <option value="all">All statuses</option>
+                <option value="Submitted">Submitted</option>
+                <option value="Triaged">Triaged</option>
+                <option value="Assigned">Assigned</option>
+                <option value="In Progress">In Progress</option>
+                <option value="Resolved">Resolved</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Table -->
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-50/80 border-b border-slate-100 text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+                <th class="py-3 px-6">Ticket</th>
+                <th class="py-3 px-4">Issue Summary</th>
+                <th class="py-3 px-4">AI Category</th>
+                <th class="py-3 px-4">Priority</th>
+                <th class="py-3 px-4">SLA</th>
+                <th class="py-3 px-4">Assigned Team</th>
+                <th class="py-3 px-4">Status</th>
+                <th class="py-3 px-6 text-right"></th>
+              </tr>
+            </thead>
+            <tbody id="queue-tbody" class="divide-y divide-slate-100 text-xs"></tbody>
+          </table>
+        </div>
+
+        <!-- Table Footer -->
+        <div class="px-6 py-3.5 bg-slate-50/40 border-t border-slate-100 flex items-center justify-between text-xs text-slate-400">
+          <span id="queue-showing-text">Showing 8 of 8 reports</span>
+          <span class="inline-flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+            Queue synced just now
+          </span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Global Footer -->
+  <footer class="bg-white border-t border-slate-200/80 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
+      <div class="flex items-center gap-2.5">
+        <div class="w-6 h-6 rounded-md bg-indigo-600 flex items-center justify-center text-white">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 22h18" /><path d="M6 18v-7" /><path d="M10 18v-7" /><path d="M14 18v-7" /><path d="M18 18v-7" /><path d="M12 2 2 7h20Z" />
+          </svg>
+        </div>
+        <span><strong class="font-medium text-slate-600">City of Northbridge</strong> &middot; Civic Services</span>
+      </div>
+      <div>Making local services more responsive, together.</div>
+      <button id="footer-privacy-btn" type="button" class="inline-flex items-center gap-1 text-slate-500 hover:text-slate-800 font-medium transition">
+        Privacy &amp; support
+        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 12h14" /><path d="m12 5 7 7-7 7" />
+        </svg>
+      </button>
+    </div>
+  </footer>
+
+  <!-- Support / Ticket Action Modal -->
+  <div id="modal-backdrop" class="hidden fixed inset-0 bg-slate-900/40 backdrop-blur-[1px] z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-xl max-w-md w-full p-6 space-y-4 fade-in">
+      <div class="flex items-start justify-between gap-3">
+        <h3 id="modal-title" class="text-base font-semibold text-slate-900">Civic Support Desk</h3>
+        <button id="modal-close-btn" type="button" class="text-slate-400 hover:text-slate-600">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 6 6 18" /><path d="m6 6 12 12" />
+          </svg>
+        </button>
+      </div>
+      <div id="modal-body" class="text-xs text-slate-600 leading-relaxed space-y-3"></div>
+      <div id="modal-footer" class="pt-2 flex justify-end gap-2"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 bg-slate-900 text-white text-xs font-medium px-4 py-3 rounded-xl shadow-lg flex items-center gap-2.5 fade-in">
+    <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+    <span id="toast-msg">Copied to clipboard</span>
+  </div>
+
+  <script>
+    // ==================== DATA & INITIAL STATE ====================
+    const SAMPLE_COMPLAINTS = {
+      water: {
+        text: "A main water pipe has burst near the Maple Street intersection. Water is pooling rapidly across the eastbound lane and nearby homes have low pressure.",
+        ward: "Ward 08 · North District"
+      },
+      billing: {
+        text: "My semi-annual property tax payment was debited from my bank account five days ago, but the municipal portal still shows an overdue balance.",
+        ward: "Ward 11 · Central District"
+      },
+      sanitation: {
+        text: "The storm drain at Elm Avenue is completely blocked with debris, causing sewage backup and foul odor near the elementary school entrance.",
+        ward: "Ward 03 · East District"
+      }
+    };
+
+    const INITIAL_TICKETS = [
+      {
+        id: "GRV-2026-846",
+        title: "Exposed electrical wire by bus shelter",
+        description: "Live-looking electrical conduit is hanging from the bus shelter roof near Market & 9th. Pedestrians are walking right beneath it.",
+        ward: "Ward 03 · East District",
+        category: "Public Safety",
+        priority: "Critical",
+        sla: "15m left",
+        team: "Electrical Safety Response",
+        status: "In Progress",
+        filedAt: "Dec 7, 9:29 AM",
+        step: 4,
+        updates: [
+          { title: "Grievance submitted", desc: "Submitted through the citizen portal.", actor: "Citizen", time: "Dec 7, 9:29 AM", type: "submit" },
+          { title: "AI triage completed", desc: "Critical electrical hazard detected · 1.1 sec.", actor: "AI system", time: "Dec 7, 9:29 AM", type: "ai" },
+          { title: "Assigned to Electrical Safety", desc: "Emergency line crew dispatched.", actor: "AI system", time: "Dec 7, 9:31 AM", type: "ai" },
+          { title: "Area cordoned off", desc: "Safety perimeter established at bus shelter.", actor: "Municipal officer", time: "Dec 7, 9:42 AM", type: "officer" }
+        ]
+      },
+      {
+        id: "GRV-2026-841",
+        title: "Water pipe burst near Cedar Lane",
+        description: "A main water pipe has burst by the Cedar Lane bus stop. Water is flowing into the road and two nearby homes have lost water pressure. Please send a crew before the road floods.",
+        ward: "Ward 08 · North District",
+        category: "Water Supply",
+        priority: "Critical",
+        sla: "51m left",
+        team: "Municipal Water Works",
+        status: "In Progress",
+        filedAt: "Dec 7, 7:47 AM",
+        step: 4,
+        updates: [
+          { title: "Grievance submitted", desc: "Submitted through the citizen portal.", actor: "Citizen", time: "Dec 7, 7:47 AM", type: "submit" },
+          { title: "AI triage completed", desc: "Critical water-supply hazard detected · 1.4 sec.", actor: "AI system", time: "Dec 7, 7:48 AM", type: "ai" },
+          { title: "Assigned to Water Works", desc: "Priority response crew notified.", actor: "AI system", time: "Dec 7, 7:50 AM", type: "ai" },
+          { title: "Field crew dispatched", desc: "Team is on the way to Cedar Lane.", actor: "Municipal officer", time: "Dec 7, 9:53 AM", type: "officer" }
+        ]
+      },
+      {
+        id: "GRV-2026-847",
+        title: "Blocked drain causing sewage backup",
+        description: "Stormwater and sewage drain near 4th Street is overflowing onto the sidewalk after last night's rain.",
+        ward: "Ward 08 · North District",
+        category: "Sanitation",
+        priority: "High",
+        sla: "10h left",
+        team: "Drainage & Sanitation",
+        status: "Submitted",
+        filedAt: "Dec 7, 10:11 AM",
+        step: 1,
+        updates: [
+          { title: "Grievance submitted", desc: "Submitted through the citizen portal.", actor: "Citizen", time: "Dec 7, 10:11 AM", type: "submit" }
+        ]
+      },
+      {
+        id: "GRV-2026-845",
+        title: "No water pressure on Pine Street",
+        description: "Entire block between 100 and 140 Pine Street has had minimal to zero tap pressure since 5:00 AM.",
+        ward: "Ward 08 · North District",
+        category: "Water Supply",
+        priority: "High",
+        sla: "3h left",
+        team: "Municipal Water Works",
+        status: "Assigned",
+        filedAt: "Dec 7, 6:23 AM",
+        step: 3,
+        updates: [
+          { title: "Grievance submitted", desc: "Submitted through the citizen portal.", actor: "Citizen", time: "Dec 7, 6:23 AM", type: "submit" },
+          { title: "AI triage completed", desc: "Water distribution disruption identified · 1.2 sec.", actor: "AI system", time: "Dec 7, 6:24 AM", type: "ai" },
+          { title: "Assigned to Water Works", desc: "Pressure valve inspection scheduled.", actor: "AI system", time: "Dec 7, 6:30 AM", type: "ai" }
+        ]
+      },
+      {
+        id: "GRV-2026-842",
+        title: "Streetlight out at Oak & 4th",
+        description: "Three consecutive LED streetlights on the northwest corner of Oak & 4th are completely dark, creating a pedestrian hazard.",
+        ward: "Ward 03 · East District",
+        category: "Infrastructure",
+        priority: "High",
+        sla: "4h left",
+        team: "Public Works & Lighting",
+        status: "Assigned",
+        filedAt: "Dec 7, 4:35 AM",
+        step: 3,
+        updates: [
+          { title: "Grievance submitted", desc: "Submitted through the citizen portal.", actor: "Citizen", time: "Dec 7, 4:35 AM", type: "submit" },
+          { title: "AI triage completed", desc: "Infrastructure lighting outage · 1.1 sec.", actor: "AI system", time: "Dec 7, 4:36 AM", type: "ai" },
+          { title: "Assigned to Public Works & Lighting", desc: "Bucket truck scheduled for morning shift.", actor: "AI system", time: "Dec 7, 5:00 AM", type: "ai" }
+        ]
+      },
+      {
+        id: "GRV-2026-844",
+        title: "Overflowing bins at Maple Park",
+        description: "Public waste bins near the Maple Park playground have not been emptied since Friday and trash is blowing onto the grass.",
+        ward: "Ward 08 · North District",
+        category: "Sanitation",
+        priority: "High",
+        sla: "5h left",
+        team: "Solid Waste & Sanitation",
+        status: "Triaged",
+        filedAt: "Dec 7, 12:35 AM",
+        step: 2,
+        updates: [
+          { title: "Grievance submitted", desc: "Submitted through the citizen portal.", actor: "Citizen", time: "Dec 7, 12:35 AM", type: "submit" },
+          { title: "AI triage completed", desc: "Sanitation collection backlog · 1.0 sec.", actor: "AI system", time: "Dec 7, 12:36 AM", type: "ai" }
+        ]
+      },
+      {
+        id: "GRV-2026-843",
+        title: "Property tax payment not reflected",
+        description: "Paid Q4 property tax via ACH transfer #88412 on Dec 3, but portal still flags account as pending.",
+        ward: "Ward 11 · Central District",
+        category: "Billing",
+        priority: "Medium",
+        sla: "8h left",
+        team: "Revenue & Billing Services",
+        status: "In Progress",
+        filedAt: "Dec 6, 3:35 PM",
+        step: 4,
+        updates: [
+          { title: "Grievance submitted", desc: "Submitted through the citizen portal.", actor: "Citizen", time: "Dec 6, 3:35 PM", type: "submit" },
+          { title: "AI triage completed", desc: "Billing reconciliation request · 1.3 sec.", actor: "AI system", time: "Dec 6, 3:36 PM", type: "ai" },
+          { title: "Assigned to Revenue & Billing", desc: "Payment ledger review opened.", actor: "AI system", time: "Dec 6, 3:45 PM", type: "ai" },
+          { title: "ACH trace initiated", desc: "Finance clerk verifying bank settlement.", actor: "Municipal officer", time: "Dec 7, 9:00 AM", type: "officer" }
+        ]
+      },
+      {
+        id: "GRV-2026-838",
+        title: "Pothole repaired on Birch Avenue",
+        description: "Deep pothole in front of 412 Birch Avenue was damaging vehicle tires.",
+        ward: "Ward 05 · West District",
+        category: "Infrastructure",
+        priority: "Medium",
+        sla: "Complete",
+        team: "Roads & Public Works",
+        status: "Resolved",
+        filedAt: "Dec 5, 3:35 AM",
+        step: 5,
+        updates: [
+          { title: "Grievance submitted", desc: "Submitted through the citizen portal.", actor: "Citizen", time: "Dec 5, 3:35 AM", type: "submit" },
+          { title: "AI triage completed", desc: "Road surface repair · 1.2 sec.", actor: "AI system", time: "Dec 5, 3:36 AM", type: "ai" },
+          { title: "Assigned to Roads & Public Works", desc: "Asphalt patch crew scheduled.", actor: "AI system", time: "Dec 5, 7:15 AM", type: "ai" },
+          { title: "Crew on site", desc: "Cold-mix asphalt repair underway.", actor: "Municipal officer", time: "Dec 5, 11:20 AM", type: "officer" },
+          { title: "Issue resolved", desc: "Roadway patched and reopened to traffic.", actor: "Municipal officer", time: "Dec 5, 2:10 PM", type: "resolved" }
+        ]
+      }
+    ];
+
+    let tickets = JSON.parse(JSON.stringify(INITIAL_TICKETS));
+    let activeTab = 'submit';
+    let selectedTicketId = 'GRV-2026-841';
+    let nextTicketSeq = 848;
+    let attachedFileName = '';
+
+    // ==================== AI TRIAGE ENGINE ====================
+    function classifyIssue(text) {
+      const t = text.toLowerCase();
+      if (t.includes('wire') || t.includes('electric') || t.includes('spark') || t.includes('fire') || t.includes('gas') || t.includes('unsafe')) {
+        return {
+          category: 'Public Safety',
+          priority: 'Critical',
+          team: 'Electrical Safety Response',
+          sla: '30m response target',
+          confidence: 97,
+          rationale: 'Detected immediate public hazard keywords requiring emergency safety dispatch.'
+        };
+      }
+      if (t.includes('water') || t.includes('pipe') || t.includes('leak') || t.includes('flood') || t.includes('pressure')) {
+        return {
+          category: 'Water Supply',
+          priority: t.includes('burst') || t.includes('flood') || t.includes('main') ? 'Critical' : 'High',
+          team: 'Municipal Water Works',
+          sla: t.includes('burst') ? '1h response target' : '3h response target',
+          confidence: 96,
+          rationale: 'Identified water distribution or main break indicators; routed to Municipal Water Works.'
+        };
+      }
+      if (t.includes('tax') || t.includes('bill') || t.includes('payment') || t.includes('invoice') || t.includes('refund') || t.includes('fee')) {
+        return {
+          category: 'Billing',
+          priority: 'Medium',
+          team: 'Revenue & Billing Services',
+          sla: '8h response target',
+          confidence: 94,
+          rationale: 'Account reconciliation or municipal billing inquiry; assigned to Revenue & Billing Services.'
+        };
+      }
+      if (t.includes('drain') || t.includes('sewage') || t.includes('trash') || t.includes('bin') || t.includes('garbage') || t.includes('sanitation') || t.includes('odor')) {
+        return {
+          category: 'Sanitation',
+          priority: t.includes('sewage') || t.includes('school') ? 'High' : 'Medium',
+          team: t.includes('drain') || t.includes('sewage') ? 'Drainage & Sanitation' : 'Solid Waste & Sanitation',
+          sla: '4h response target',
+          confidence: 95,
+          rationale: 'Sanitation or drainage blockage detected; prioritized for environmental health clearance.'
+        };
+      }
+      return {
+        category: 'Infrastructure',
+        priority: t.includes('dark') || t.includes('outage') || t.includes('broken') ? 'High' : 'Medium',
+        team: 'Public Works & Lighting',
+        sla: '6h response target',
+        confidence: 91,
+        rationale: 'General civic infrastructure concern; routed to Public Works for field inspection.'
+      };
+    }
+
+    // ==================== HELPERS ====================
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => toast.classList.add('hidden'), 2600);
+    }
+
+    function priorityBadgeHtml(priority) {
+      const map = {
+        Critical: 'bg-rose-50 text-rose-700 border-rose-200 dot-bg-rose-500',
+        High: 'bg-amber-50 text-amber-700 border-amber-200 dot-bg-amber-500',
+        Medium: 'bg-yellow-50 text-yellow-700 border-yellow-200 dot-bg-yellow-500',
+        Low: 'bg-emerald-50 text-emerald-700 border-emerald-200 dot-bg-emerald-500'
+      };
+      const dotColors = {
+        Critical: 'bg-rose-500',
+        High: 'bg-amber-500',
+        Medium: 'bg-yellow-500',
+        Low: 'bg-emerald-500'
+      };
+      const cls = map[priority] || map.Medium;
+      const dot = dotColors[priority] || 'bg-slate-400';
+      return `<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md text-[11px] font-semibold border ${cls}"><span class="w-1.5 h-1.5 rounded-full ${dot}"></span>${priority}</span>`;
+    }
+
+    function statusBadgeHtml(status) {
+      const map = {
+        'In Progress': 'bg-amber-50 text-amber-700 border-amber-200',
+        'Submitted': 'bg-yellow-50 text-yellow-700 border-yellow-200',
+        'Assigned': 'bg-sky-50 text-sky-700 border-sky-200',
+        'Triaged': 'bg-indigo-50 text-indigo-700 border-indigo-200',
+        'Resolved': 'bg-emerald-50 text-emerald-700 border-emerald-200'
+      };
+      const cls = map[status] || 'bg-slate-100 text-slate-700 border-slate-200';
+      return `<span class="inline-flex items-center px-2.5 py-1 rounded-md text-[11px] font-semibold border ${cls}">${status}</span>`;
+    }
+
+    function switchTab(tab) {
+      activeTab = tab;
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tab);
+      });
+      document.getElementById('view-submit').classList.toggle('hidden', tab !== 'submit');
+      document.getElementById('view-track').classList.toggle('hidden', tab !== 'track');
+      document.getElementById('view-dashboard').classList.toggle('hidden', tab !== 'dashboard');
+
+      if (tab === 'track') renderTrackView();
+      if (tab === 'dashboard') renderDashboard();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ==================== TAB 1: SUBMIT GRIEVANCE ====================
+    const issueInput = document.getElementById('issue-input');
+    const charCount = document.getElementById('char-count');
+    const submitBtn = document.getElementById('submit-btn');
+    const previewEmpty = document.getElementById('preview-empty');
+    const previewActive = document.getElementById('preview-active');
+    const locationSelect = document.getElementById('location-select');
+
+    function updateSubmitPreview() {
+      const val = issueInput.value;
+      charCount.textContent = `${val.length.toLocaleString()}/1,000`;
+
+      const ready = val.trim().length >= 8;
+      submitBtn.disabled = !ready;
+      if (ready) {
+        submitBtn.classList.remove('bg-indigo-300', 'cursor-not-allowed');
+        submitBtn.classList.add('bg-indigo-600', 'hover:bg-indigo-700', 'shadow-sm');
+      } else {
+        submitBtn.classList.add('bg-indigo-300', 'cursor-not-allowed');
+        submitBtn.classList.remove('bg-indigo-600', 'hover:bg-indigo-700', 'shadow-sm');
+      }
+
+      if (val.trim().length === 0) {
+        previewEmpty.classList.remove('hidden');
+        previewActive.classList.add('hidden');
+        return;
+      }
+
+      const res = classifyIssue(val);
+      previewEmpty.classList.add('hidden');
+      previewActive.classList.remove('hidden');
+      document.getElementById('prev-category').textContent = res.category;
+      document.getElementById('prev-confidence').textContent = `${res.confidence}% confidence`;
+      document.getElementById('prev-rationale').textContent = res.rationale;
+      document.getElementById('prev-team').textContent = res.team;
+      document.getElementById('prev-sla').textContent = res.sla;
+      document.getElementById('prev-priority-badge').outerHTML = priorityBadgeHtml(res.priority).replace('<span ', '<span id="prev-priority-badge" ');
+    }
+
+    issueInput.addEventListener('input', updateSubmitPreview);
+
+    document.querySelectorAll('.sample-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const sample = SAMPLE_COMPLAINTS[btn.dataset.sample];
+        if (!sample) return;
+        issueInput.value = sample.text;
+        locationSelect.value = sample.ward;
+        updateSubmitPreview();
+      });
+    });
+
+    document.getElementById('analyze-btn').addEventListener('click', () => {
+      if (!issueInput.value.trim()) {
+        showToast('Enter an issue description or pick a sample first.');
+        issueInput.focus();
+        return;
+      }
+      updateSubmitPreview();
+      showToast('AI triage estimate refreshed.');
+    });
+
+    document.getElementById('voice-btn').addEventListener('click', () => {
+      const label = document.getElementById('voice-label');
+      label.textContent = 'Listening...';
+      setTimeout(() => {
+        issueInput.value = "Streetlight pole is flickering and dark at Oak Avenue and 4th Street near the crosswalk.";
+        label.textContent = 'Voice input';
+        updateSubmitPreview();
+        showToast('Simulated voice transcript added.');
+      }, 600);
+    });
+
+    const evidenceInput = document.getElementById('evidence-input');
+    const evidenceLabel = document.getElementById('evidence-label');
+    evidenceInput.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (file) {
+        attachedFileName = file.name;
+        evidenceLabel.textContent = `Attached: ${file.name}`;
+        showToast(`Attached ${file.name}`);
+      }
+    });
+
+    submitBtn.addEventListener('click', () => {
+      const text = issueInput.value.trim();
+      if (text.length < 8) return;
+
+      const triage = classifyIssue(text);
+      const id = `GRV-2026-${nextTicketSeq++}`;
+      const shortTitle = text.length > 48 ? text.slice(0, 48).trim() + '...' : text;
+      const nowTime = 'Dec 7, 10:25 AM';
+
+      const newTicket = {
+        id,
+        title: shortTitle,
+        description: text + (attachedFileName ? ` (Attachment: ${attachedFileName})` : ''),
+        ward: locationSelect.value,
+        category: triage.category,
+        priority: triage.priority,
+        sla: triage.sla.replace(' response target', ' left'),
+        team: triage.team,
+        status: 'Triaged',
+        filedAt: nowTime,
+        step: 2,
+        updates: [
+          { title: 'Grievance submitted', desc: 'Submitted through the citizen portal.', actor: 'Citizen', time: nowTime, type: 'submit' },
+          { title: 'AI triage completed', desc: `${triage.category} concern routed · 1.2 sec.`, actor: 'AI system', time: nowTime, type: 'ai' }
+        ]
+      };
+
+      tickets.unshift(newTicket);
+      selectedTicketId = id;
+      issueInput.value = '';
+      attachedFileName = '';
+      evidenceLabel.textContent = 'Add evidence · drop a file here';
+      updateSubmitPreview();
+
+      openModal(
+        'Grievance Submitted',
+        `<p>Your report has been logged and triaged by Sutra AI.</p>
+         <div class="rounded-xl bg-indigo-50 border border-indigo-100 p-3.5 flex items-center justify-between">
+           <div>
+             <div class="text-[10px] font-semibold uppercase tracking-wider text-indigo-500">Ticket ID</div>
+             <div class="text-base font-bold text-slate-900">${id}</div>
+           </div>
+           ${priorityBadgeHtml(triage.priority)}
+         </div>
+         <p class="text-slate-500">Assigned to <strong class="text-slate-700">${triage.team}</strong>.</p>`,
+        `<button id="modal-track-go" type="button" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold">Track Ticket &rarr;</button>`
+      );
+      document.getElementById('modal-track-go').addEventListener('click', () => {
+        closeModal();
+        switchTab('track');
+      });
+    });
+
+    // ==================== TAB 2: TRACK TICKET ====================
+    function renderTrackView() {
+      const pillsEl = document.getElementById('recent-tickets-pills');
+      const recentIds = tickets.slice(0, 5).map(t => t.id);
+      pillsEl.innerHTML = recentIds.map(id => {
+        const active = id === selectedTicketId;
+        return `<button type="button" data-ticket-id="${id}" class="recent-pill px-3 py-1 rounded-lg text-xs font-medium border transition ${active ? 'bg-indigo-50 border-indigo-200 text-indigo-700 font-semibold' : 'bg-white border-slate-200 text-slate-600 hover:border-slate-300'}">${id}</button>`;
+      }).join('');
+
+      document.querySelectorAll('.recent-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          selectedTicketId = btn.dataset.ticketId;
+          document.getElementById('track-search-input').value = selectedTicketId;
+          renderTrackView();
+        });
+      });
+
+      const ticket = tickets.find(t => t.id.toLowerCase() === selectedTicketId.toLowerCase());
+      const container = document.getElementById('track-ticket-details');
+
+      if (!ticket) {
+        container.innerHTML = `
+          <div class="card-surface p-8 text-center space-y-2">
+            <div class="text-sm font-semibold text-slate-900">Ticket "${selectedTicketId}" not found</div>
+            <p class="text-xs text-slate-500">Try selecting one of the recent tickets above, such as GRV-2026-841.</p>
+          </div>`;
+        return;
+      }
+
+      const steps = [
+        { label: 'Submitted', sub: ticket.filedAt },
+        { label: 'AI triaged & categorized', sub: ticket.step >= 2 ? ticket.updates[1]?.time || ticket.filedAt : 'Pending' },
+        { label: 'Assigned to department', sub: ticket.step >= 3 ? ticket.updates[2]?.time || ticket.filedAt : 'Pending' },
+        { label: 'Action in progress', sub: ticket.step === 4 ? 'In progress' : (ticket.step > 4 ? 'Completed' : 'Awaiting next step') },
+        { label: 'Resolved', sub: ticket.step >= 5 ? (ticket.updates[ticket.updates.length - 1]?.time || 'Complete') : 'Awaiting next step' }
+      ];
+
+      const stepperHtml = steps.map((st, idx) => {
+        const num = idx + 1;
+        const done = num < ticket.step || (ticket.step === 5 && num === 5);
+        const current = num === ticket.step && ticket.step < 5;
+        const lineActive = num < ticket.step;
+
+        let circle = '';
+        if (done) {
+          circle = `<div class="w-8 h-8 rounded-full bg-indigo-600 text-white flex items-center justify-center shrink-0">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>`;
+        } else if (current) {
+          circle = `<div class="w-8 h-8 rounded-full bg-white border-2 border-indigo-600 text-indigo-600 text-xs font-bold flex items-center justify-center shrink-0 pulse-ring">0${num}</div>`;
+        } else {
+          circle = `<div class="w-8 h-8 rounded-full bg-white border border-slate-200 text-slate-300 flex items-center justify-center shrink-0">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="9 12 11 14 15 10"/></svg>
+          </div>`;
+        }
+
+        return `
+          <div class="flex-1 min-w-[130px] relative">
+            <div class="flex items-center">
+              ${circle}
+              ${idx < steps.length - 1 ? `<div class="h-0.5 flex-1 mx-2 ${lineActive ? 'bg-indigo-600' : 'bg-slate-200'}"></div>` : ''}
+            </div>
+            <div class="mt-3 pr-2">
+              <div class="text-xs font-semibold ${done || current ? 'text-slate-900' : 'text-slate-500'}">${st.label}</div>
+              <div class="text-[11px] ${current ? 'text-indigo-600 font-medium' : 'text-slate-400'} mt-0.5">${st.sub}</div>
+            </div>
+          </div>`;
+      }).join('');
+
+      const updatesHtml = ticket.updates.map((u, idx) => {
+        const iconBg = u.type === 'officer' || u.type === 'resolved'
+          ? 'bg-emerald-50 text-emerald-600 border-emerald-100'
+          : 'bg-indigo-50 text-indigo-600 border-indigo-100';
+        const iconSvg = u.type === 'ai'
+          ? `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>`
+          : u.type === 'officer' || u.type === 'resolved'
+          ? `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/></svg>`
+          : `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>`;
+
+        return `
+          <div class="relative flex items-start justify-between gap-4 pb-6 last:pb-0">
+            ${idx < ticket.updates.length - 1 ? '<div class="absolute left-4 top-9 bottom-0 w-px bg-slate-200"></div>' : ''}
+            <div class="flex items-start gap-3.5">
+              <div class="w-8 h-8 rounded-full border ${iconBg} flex items-center justify-center shrink-0 z-10">${iconSvg}</div>
+              <div>
+                <div class="text-xs font-semibold text-slate-900">${u.title}</div>
+                <div class="text-xs text-slate-500 mt-0.5">${u.desc}</div>
+                <span class="inline-block mt-2 px-2 py-0.5 rounded bg-slate-100 text-[10px] font-medium text-slate-500">${u.actor}</span>
+              </div>
+            </div>
+            <div class="text-[11px] text-slate-400 whitespace-nowrap">${u.time}</div>
+          </div>`;
+      }).join('');
+
+      container.innerHTML = `
+        <!-- Ticket Header Row -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2">
+          <div>
+            <div class="text-[10px] font-semibold uppercase tracking-widest text-slate-400">Grievance Ticket</div>
+            <div class="flex items-center gap-2 mt-0.5">
+              <h2 class="text-xl font-bold text-slate-900">${ticket.id}</h2>
+              <button id="copy-ticket-id-btn" type="button" class="p-1 rounded-md text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition" title="Copy ticket ID">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+          <div class="flex items-center gap-3">
+            ${statusBadgeHtml(ticket.status)}
+            <span class="text-xs text-slate-400">Filed ${ticket.filedAt}</span>
+          </div>
+        </div>
+
+        <!-- Summary Card -->
+        <div class="card-surface p-6 flex items-start gap-4">
+          <div class="w-10 h-10 rounded-xl bg-indigo-50 border border-indigo-100 flex items-center justify-center text-indigo-600 shrink-0">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/>
+            </svg>
+          </div>
+          <div class="space-y-2.5 flex-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-700 text-[11px] font-medium">${ticket.category}</span>
+              ${priorityBadgeHtml(ticket.priority)}
+            </div>
+            <h3 class="text-base font-bold text-slate-900">${ticket.title}</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">${ticket.description}</p>
+            <div class="flex flex-wrap items-center gap-4 pt-1 text-xs text-slate-500">
+              <span class="inline-flex items-center gap-1.5">
+                <svg class="w-3.5 h-3.5 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                ${ticket.ward}
+              </span>
+              <span class="inline-flex items-center gap-1.5">
+                <svg class="w-3.5 h-3.5 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/></svg>
+                ${ticket.team}
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Resolution Timeline -->
+        <div class="card-surface p-6 space-y-6">
+          <div class="flex items-start justify-between gap-4">
+            <div>
+              <div class="text-[10px] font-semibold uppercase tracking-widest text-slate-400">Your Request, Step by Step</div>
+              <h3 class="text-base font-semibold text-slate-900 mt-0.5">Resolution timeline</h3>
+            </div>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 text-xs font-medium text-slate-600">
+              <svg class="w-3.5 h-3.5 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              SLA ${ticket.sla}
+            </span>
+          </div>
+          <div class="flex items-start gap-2 overflow-x-auto pb-2">${stepperHtml}</div>
+        </div>
+
+        <!-- Activity & Updates -->
+        <div class="card-surface p-6 space-y-6">
+          <div class="flex items-start justify-between gap-4">
+            <div>
+              <div class="text-[10px] font-semibold uppercase tracking-widest text-slate-400">A Clear Record</div>
+              <h3 class="text-base font-semibold text-slate-900 mt-0.5">Activity &amp; updates</h3>
+            </div>
+            <span class="text-xs font-medium text-slate-400">${ticket.updates.length} update${ticket.updates.length === 1 ? '' : 's'}</span>
+          </div>
+          <div>${updatesHtml}</div>
+        </div>
+      `;
+
+      document.getElementById('copy-ticket-id-btn').addEventListener('click', () => {
+        copyText(ticket.id);
+        showToast(`Copied ${ticket.id}`);
+      });
+    }
+
+    document.getElementById('track-search-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const q = document.getElementById('track-search-input').value.trim();
+      if (q) {
+        selectedTicketId = q;
+        renderTrackView();
+      }
+    });
+
+    // ==================== TAB 3: AUTHORITY DASHBOARD ====================
+    function renderDashboard() {
+      const total = tickets.length;
+      const openTickets = tickets.filter(t => t.status !== 'Resolved');
+      const openCount = openTickets.length;
+      const critHighCount = openTickets.filter(t => t.priority === 'Critical' || t.priority === 'High').length;
+      const resolvedCount = tickets.filter(t => t.status === 'Resolved').length;
+      const resRate = total ? Math.round((resolvedCount / total) * 100) : 0;
+
+      const pad2 = n => String(n).padStart(2, '0');
+
+      document.getElementById('kpi-grid').innerHTML = `
+        <div class="card-surface p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <div class="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            </div>
+            <span class="text-[11px] font-semibold text-emerald-600">&nearr; 8.2%</span>
+          </div>
+          <div>
+            <div class="text-2xl font-bold text-slate-900">${pad2(openCount)}</div>
+            <div class="text-xs font-semibold text-slate-700 mt-0.5">Open tickets</div>
+            <div class="text-[11px] text-slate-400 mt-0.5">Across all municipal teams</div>
+          </div>
+        </div>
+
+        <div class="card-surface p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <div class="w-9 h-9 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            </div>
+          </div>
+          <div>
+            <div class="text-2xl font-bold text-slate-900">${pad2(critHighCount)}</div>
+            <div class="text-xs font-semibold text-slate-700 mt-0.5">Critical &amp; high priority</div>
+            <div class="text-[11px] text-slate-400 mt-0.5">Requires priority response</div>
+          </div>
+        </div>
+
+        <div class="card-surface p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <div class="w-9 h-9 rounded-xl bg-cyan-50 text-cyan-600 flex items-center justify-center">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+            </div>
+          </div>
+          <div>
+            <div class="text-2xl font-bold text-slate-900">1.2s</div>
+            <div class="text-xs font-semibold text-slate-700 mt-0.5">Avg. AI triage time</div>
+            <div class="text-[11px] text-slate-400 mt-0.5">Target: under 2 seconds</div>
+          </div>
+        </div>
+
+        <div class="card-surface p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <div class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+            </div>
+            <span class="text-[11px] font-semibold text-emerald-600">&nearr; 8.2%</span>
+          </div>
+          <div>
+            <div class="text-2xl font-bold text-slate-900">${resRate}%</div>
+            <div class="text-xs font-semibold text-slate-700 mt-0.5">Resolution rate</div>
+            <div class="text-[11px] text-slate-400 mt-0.5">Of all logged grievances</div>
+          </div>
+        </div>
+      `;
+
+      // Category Bars
+      const catScope = document.getElementById('cat-chart-scope').value;
+      const catSource = catScope === 'open' ? openTickets : tickets;
+      const categories = ['Infrastructure', 'Sanitation', 'Water Supply', 'Public Safety', 'Billing'];
+      const catCounts = categories.map(c => catSource.filter(t => t.category === c).length);
+      const maxCat = Math.max(1, ...catCounts);
+
+      document.getElementById('category-bars').innerHTML = categories.map((c, i) => {
+        const count = catCounts[i];
+        const pct = Math.round((count / maxCat) * 100);
+        return `
+          <div class="grid grid-cols-12 items-center gap-3 text-xs">
+            <span class="col-span-3 text-slate-600 font-medium truncate">${c}</span>
+            <div class="col-span-8 h-2 rounded-full bg-slate-100 overflow-hidden">
+              <div class="h-full rounded-full bg-indigo-500 transition-all duration-300" style="width: ${pct}%"></div>
+            </div>
+            <span class="col-span-1 text-right font-semibold text-slate-700">${count}</span>
+          </div>`;
+      }).join('');
+
+      // Urgency Bars
+      const urgencies = [
+        { name: 'Critical', bar: 'bg-rose-500' },
+        { name: 'High', bar: 'bg-amber-500' },
+        { name: 'Medium', bar: 'bg-yellow-500' },
+        { name: 'Low', bar: 'bg-emerald-500' }
+      ];
+      const urgCounts = urgencies.map(u => openTickets.filter(t => t.priority === u.name).length);
+      const maxUrg = Math.max(1, ...urgCounts);
+
+      document.getElementById('urgency-bars').innerHTML = urgencies.map((u, i) => {
+        const count = urgCounts[i];
+        const pct = Math.round((count / maxUrg) * 100);
+        return `
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between">
+              ${priorityBadgeHtml(u.name)}
+              <span class="text-xs font-semibold text-slate-700">${count}</span>
+            </div>
+            <div class="h-1.5 rounded-full bg-slate-100 overflow-hidden">
+              <div class="h-full rounded-full ${u.bar} transition-all duration-300" style="width: ${pct}%"></div>
+            </div>
+          </div>`;
+      }).join('');
+
+      renderQueueTable();
+    }
+
+    function renderQueueTable() {
+      const q = document.getElementById('queue-search').value.trim().toLowerCase();
+      const fUrg = document.getElementById('filter-urgency').value;
+      const fCat = document.getElementById('filter-category').value;
+      const fStat = document.getElementById('filter-status').value;
+
+      const filtered = tickets.filter(t => {
+        const matchQ = !q || t.id.toLowerCase().includes(q) || t.title.toLowerCase().includes(q) || t.ward.toLowerCase().includes(q) || t.team.toLowerCase().includes(q);
+        const matchUrg = fUrg === 'all' || t.priority === fUrg;
+        const matchCat = fCat === 'all' || t.category === fCat;
+        const matchStat = fStat === 'all' || t.status === fStat;
+        return matchQ && matchUrg && matchCat && matchStat;
+      });
+
+      document.getElementById('queue-count-badge').textContent = tickets.length;
+      document.getElementById('queue-showing-text').textContent = `Showing ${filtered.length} of ${tickets.length} reports`;
+
+      const tbody = document.getElementById('queue-tbody');
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="8" class="py-10 text-center text-slate-400">No reports match the current filters.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(t => `
+        <tr class="hover:bg-slate-50/70 transition cursor-pointer queue-row" data-id="${t.id}">
+          <td class="py-4 px-6 whitespace-nowrap">
+            <div class="font-semibold text-indigo-600">${t.id}</div>
+            <div class="text-[11px] text-slate-400 mt-0.5">${t.filedAt}</div>
+          </td>
+          <td class="py-4 px-4">
+            <div class="font-semibold text-slate-900">${t.title}</div>
+            <div class="text-[11px] text-slate-400 mt-0.5 inline-flex items-center gap-1">
+              <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+              ${t.ward}
+            </div>
+          </td>
+          <td class="py-4 px-4 text-slate-600 whitespace-nowrap">${t.category}</td>
+          <td class="py-4 px-4 whitespace-nowrap">${priorityBadgeHtml(t.priority)}</td>
+          <td class="py-4 px-4 whitespace-nowrap text-slate-600">
+            <span class="inline-flex items-center gap-1.5">
+              <svg class="w-3.5 h-3.5 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              ${t.sla}
+            </span>
+          </td>
+          <td class="py-4 px-4 text-slate-600 whitespace-nowrap">${t.team}</td>
+          <td class="py-4 px-4 whitespace-nowrap">${statusBadgeHtml(t.status)}</td>
+          <td class="py-4 px-6 text-right text-slate-400">
+            <svg class="w-4 h-4 inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </td>
+        </tr>
+      `).join('');
+
+      document.querySelectorAll('.queue-row').forEach(row => {
+        row.addEventListener('click', () => {
+          openAdminTicketModal(row.dataset.id);
+        });
+      });
+    }
+
+    function openAdminTicketModal(ticketId) {
+      const t = tickets.find(x => x.id === ticketId);
+      if (!t) return;
+      openModal(
+        `Manage ${t.id}`,
+        `<div class="space-y-3">
+          <div class="font-semibold text-slate-900 text-sm">${t.title}</div>
+          <p class="text-slate-600">${t.description}</p>
+          <div class="grid grid-cols-2 gap-3 pt-1">
+            <div>
+              <label class="block text-[10px] font-semibold uppercase tracking-wider text-slate-400 mb-1">Status</label>
+              <select id="admin-status-select" class="w-full rounded-lg border border-slate-200 px-2.5 py-2 text-xs font-medium text-slate-800">
+                ${['Submitted', 'Triaged', 'Assigned', 'In Progress', 'Resolved'].map(s => `<option value="${s}" ${t.status === s ? 'selected' : ''}>${s}</option>`).join('')}
+              </select>
+            </div>
+            <div>
+              <label class="block text-[10px] font-semibold uppercase tracking-wider text-slate-400 mb-1">Assigned Team</label>
+              <input id="admin-team-input" type="text" value="${t.team}" class="w-full rounded-lg border border-slate-200 px-2.5 py-2 text-xs text-slate-800" />
+            </div>
+          </div>
+        </div>`,
+        `<button id="admin-view-track-btn" type="button" class="px-3.5 py-2 rounded-xl border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-50">View Timeline</button>
+         <button id="admin-save-btn" type="button" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold">Save Changes</button>`
+      );
+
+      document.getElementById('admin-view-track-btn').addEventListener('click', () => {
+        selectedTicketId = t.id;
+        document.getElementById('track-search-input').value = t.id;
+        closeModal();
+        switchTab('track');
+      });
+
+      document.getElementById('admin-save-btn').addEventListener('click', () => {
+        const newStatus = document.getElementById('admin-status-select').value;
+        const newTeam = document.getElementById('admin-team-input').value.trim() || t.team;
+        const stepMap = { Submitted: 1, Triaged: 2, Assigned: 3, 'In Progress': 4, Resolved: 5 };
+        if (newStatus !== t.status) {
+          t.updates.push({
+            title: `Status updated to ${newStatus}`,
+            desc: `Updated by municipal operations team (${newTeam}).`,
+            actor: 'Municipal officer',
+            time: 'Just now',
+            type: newStatus === 'Resolved' ? 'resolved' : 'officer'
+          });
+        }
+        t.status = newStatus;
+        t.team = newTeam;
+        t.step = stepMap[newStatus] || t.step;
+        if (newStatus === 'Resolved') t.sla = 'Complete';
+        closeModal();
+        renderDashboard();
+        showToast(`${t.id} updated to ${newStatus}`);
+      });
+    }
+
+    ['queue-search', 'filter-urgency', 'filter-category', 'filter-status'].forEach(id => {
+      document.getElementById(id).addEventListener('input', renderQueueTable);
+      document.getElementById(id).addEventListener('change', renderQueueTable);
+    });
+    document.getElementById('cat-chart-scope').addEventListener('change', renderDashboard);
+
+    // Queue Actions Dropdown
+    const qaBtn = document.getElementById('queue-actions-btn');
+    const qaMenu = document.getElementById('queue-actions-menu');
+    qaBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      qaMenu.classList.toggle('hidden');
+    });
+    document.addEventListener('click', () => qaMenu.classList.add('hidden'));
+
+    document.getElementById('clear-filters-btn').addEventListener('click', () => {
+      document.getElementById('queue-search').value = '';
+      document.getElementById('filter-urgency').value = 'all';
+      document.getElementById('filter-category').value = 'all';
+      document.getElementById('filter-status').value = 'all';
+      renderQueueTable();
+      showToast('Filters cleared');
+    });
+
+    document.getElementById('export-csv-btn').addEventListener('click', () => {
+      const rows = [['Ticket', 'Title', 'Ward', 'Category', 'Priority', 'SLA', 'Team', 'Status']];
+      tickets.forEach(t => rows.push([t.id, t.title, t.ward, t.category, t.priority, t.sla, t.team, t.status]));
+      const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'sutra_queue.csv';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Exported queue CSV');
+    });
+
+    // ==================== MODAL & NAVIGATION ====================
+    const modalBackdrop = document.getElementById('modal-backdrop');
+    function openModal(title, bodyHtml, footerHtml) {
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-body').innerHTML = bodyHtml;
+      document.getElementById('modal-footer').innerHTML = footerHtml || `<button id="modal-ok-btn" type="button" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-semibold">Close</button>`;
+      modalBackdrop.classList.remove('hidden');
+      const okBtn = document.getElementById('modal-ok-btn');
+      if (okBtn) okBtn.addEventListener('click', closeModal);
+    }
+    function closeModal() {
+      modalBackdrop.classList.add('hidden');
+    }
+    document.getElementById('modal-close-btn').addEventListener('click', closeModal);
+    modalBackdrop.addEventListener('click', (e) => {
+      if (e.target === modalBackdrop) closeModal();
+    });
+
+    function openSupportModal() {
+      openModal(
+        'Civic Support Desk & Privacy',
+        `<p><strong>24/7 Emergency Hazards:</strong> Call <strong>911</strong> for life-threatening emergencies, downed power lines, or active fires.</p>
+         <p><strong>Municipal 311 Desk:</strong> Available Monday&ndash;Saturday, 8:00 AM&ndash;6:00 PM for assisted grievance filing and ticket status inquiries.</p>
+         <p class="text-slate-400">All submissions are encrypted in transit and routed exclusively to the responsible City of Northbridge department.</p>`
+      );
+    }
+    document.getElementById('open-help-btn').addEventListener('click', openSupportModal);
+    document.getElementById('support-card-btn').addEventListener('click', openSupportModal);
+    document.getElementById('footer-privacy-btn').addEventListener('click', openSupportModal);
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+    document.getElementById('brand-home-btn').addEventListener('click', () => switchTab('submit'));
+
+    function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).catch(() => {});
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+      }
+    }
+
+    // Initial render
+    updateSubmitPreview();
+  </script>
+</body>
+</html>
