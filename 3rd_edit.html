@@ -1,0 +1,1270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sutra (सूत्र) — Civic & Campus Redressal Intelligence</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --paper: #FAF8F4;
+      --ink: #141815;
+      --forest: #0F3D2E;
+      --terracotta: #D95D39;
+    }
+    body {
+      background-color: var(--paper);
+      color: var(--ink);
+      font-family: 'Inter', 'Noto Sans Devanagari', system-ui, sans-serif;
+    }
+    .font-serif-display {
+      font-family: 'Fraunces', 'Noto Sans Devanagari', Georgia, serif;
+    }
+    .font-mono-code {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .pulse-ring {
+      animation: pulseRing 1.4s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+    }
+    @keyframes pulseRing {
+      0% { box-shadow: 0 0 0 0 rgba(217, 93, 57, 0.55); }
+      70% { box-shadow: 0 0 0 10px rgba(217, 93, 57, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(217, 93, 57, 0); }
+    }
+    .fade-in {
+      animation: fadeIn 0.22s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col overflow-x-hidden selection:bg-[#D95D39]/20">
+
+  <!-- Top Utility Strip -->
+  <div class="bg-[#0F3D2E] text-[#FAF8F4] text-[11px] py-1.5 px-4 sm:px-6 border-b border-[#0a2b20]">
+    <div class="max-w-7xl mx-auto flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2 truncate">
+        <span class="w-1.5 h-1.5 rounded-full bg-[#D95D39] animate-pulse shrink-0"></span>
+        <span class="font-mono-code tracking-wide uppercase truncate" data-i18n="top_banner">SUTRA AGENTIC DISPATCH · DISTRICT & CAMPUS REDRESSAL</span>
+      </div>
+      <div class="hidden sm:flex items-center gap-3 font-mono-code text-[#FAF8F4]/80 shrink-0">
+        <span>EN / मराठी / हिन्दी</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Editorial Navbar -->
+  <header class="bg-[#FAF8F4]/95 backdrop-blur border-b border-stone-300 sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2 sm:gap-3">
+      <!-- Masthead Brand -->
+      <a href="#home" data-route="home" class="flex items-center gap-2 sm:gap-3 min-w-0 group">
+        <div class="w-9 h-9 rounded-lg bg-[#0F3D2E] text-[#FAF8F4] flex items-center justify-center shrink-0 border border-[#0a2b20] group-hover:bg-[#D95D39] transition-colors">
+          <span class="font-serif-display font-bold text-lg">सू</span>
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-baseline gap-2">
+            <span class="font-serif-display font-bold text-xl tracking-tight text-[#141815]">Sutra</span>
+            <span class="text-xs font-semibold text-[#D95D39]">सूत्र</span>
+          </div>
+          <p class="text-[11px] text-stone-500 truncate hidden sm:block" data-i18n="brand_sub">Expert Grievance Officer AI</p>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden lg:flex items-center gap-1" aria-label="Main Navigation">
+        <a href="#home" data-route="home" class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium transition-colors" data-i18n="nav_home">Overview</a>
+        <a href="#submit" data-route="submit" class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium transition-colors" data-i18n="nav_submit">File Grievance</a>
+        <a href="#track" data-route="track" class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium transition-colors" data-i18n="nav_track">Track Case</a>
+        <a href="#dashboard" data-route="dashboard" class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium transition-colors flex items-center gap-2">
+          <span data-i18n="nav_dashboard">Authority Desk</span>
+          <span id="nav-review-badge" class="font-mono-code px-1.5 py-0.5 rounded bg-[#D95D39] text-white text-[10px] font-bold">2</span>
+        </a>
+      </nav>
+
+      <!-- Right Controls: Language + Login -->
+      <div class="flex items-center gap-1.5 sm:gap-3 shrink-0">
+        <div class="flex items-center bg-stone-200/70 p-0.5 rounded-lg border border-stone-300" role="group" aria-label="Language">
+          <button type="button" data-lang="en" class="lang-btn px-2 sm:px-2.5 py-1 rounded-md text-[11px] sm:text-xs font-semibold transition-all">EN</button>
+          <button type="button" data-lang="mr" class="lang-btn px-1.5 sm:px-2.5 py-1 rounded-md text-[11px] sm:text-xs font-semibold transition-all">मराठी</button>
+          <button type="button" data-lang="hi" class="lang-btn px-1.5 sm:px-2.5 py-1 rounded-md text-[11px] sm:text-xs font-semibold transition-all">हिन्दी</button>
+        </div>
+
+        <a href="#login" data-route="login" id="header-login-btn" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3.5 py-2 rounded-lg bg-[#141815] hover:bg-[#0F3D2E] text-[#FAF8F4] text-xs font-semibold transition-colors">
+          <i data-lucide="key-round" class="w-3.5 h-3.5 shrink-0"></i>
+          <span id="header-login-text" class="hidden sm:inline" data-i18n="nav_login">Sign In</span>
+        </a>
+
+        <button type="button" id="mobile-menu-btn" class="lg:hidden p-2 rounded-lg text-stone-700 hover:bg-stone-200/60" aria-label="Menu">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav -->
+    <div id="mobile-nav" class="hidden lg:hidden border-t border-stone-300 bg-[#FAF8F4] px-4 py-3 space-y-1">
+      <a href="#home" data-route="home" class="nav-link block px-3 py-2 rounded-lg text-sm font-medium" data-i18n="nav_home">Overview</a>
+      <a href="#submit" data-route="submit" class="nav-link block px-3 py-2 rounded-lg text-sm font-medium" data-i18n="nav_submit">File Grievance</a>
+      <a href="#track" data-route="track" class="nav-link block px-3 py-2 rounded-lg text-sm font-medium" data-i18n="nav_track">Track Case</a>
+      <a href="#dashboard" data-route="dashboard" class="nav-link block px-3 py-2 rounded-lg text-sm font-medium" data-i18n="nav_dashboard">Authority Desk</a>
+      <a href="#login" data-route="login" class="nav-link block px-3 py-2 rounded-lg text-sm font-medium" data-i18n="nav_login">Sign In</a>
+    </div>
+  </header>
+
+  <main class="flex-1">
+
+    <!-- ==================== PAGE 1: HOME / OVERVIEW ==================== -->
+    <section id="page-home" class="fade-in max-w-7xl mx-auto px-4 sm:px-6 py-7 sm:py-12 lg:py-14 space-y-8 sm:space-y-12">
+      <!-- Asymmetric Editorial Hero -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-stone-300 bg-white text-xs font-semibold text-[#0F3D2E]">
+            <span class="w-2 h-2 rounded-full bg-[#D95D39]"></span>
+            <span data-i18n="home_badge">Autonomous Civic & Campus Redressal</span>
+          </div>
+          <h1 class="font-serif-display text-3xl sm:text-5xl lg:text-[54px] font-bold tracking-tight leading-[1.1] text-[#141815]" data-i18n="home_hero_title">
+            Grievances deserve an expert officer, not a waiting queue.
+          </h1>
+          <p class="text-base sm:text-lg text-stone-600 max-w-2xl leading-relaxed" data-i18n="home_hero_desc">
+            Sutra listens in English, Marathi, or Hindi, consults past precedents, merges duplicates, enforces sensitivity guardrails, predicts SLA delays, and routes cases autonomously—escalating to humans only when risk is high.
+          </p>
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <a href="#submit" data-route="submit" class="w-full sm:w-auto justify-center inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-[#0F3D2E] hover:bg-[#0a2b20] text-[#FAF8F4] font-semibold text-sm transition-colors">
+              <i data-lucide="mic" class="w-4 h-4 text-[#D95D39]"></i>
+              <span data-i18n="home_cta_file">File a Grievance</span>
+            </a>
+            <a href="#track" data-route="track" class="w-full sm:w-auto justify-center inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-white hover:bg-stone-100 text-[#141815] border border-stone-300 font-semibold text-sm transition-colors">
+              <i data-lucide="file-search" class="w-4 h-4"></i>
+              <span data-i18n="home_cta_track">Track Case</span>
+            </a>
+            <a href="#dashboard" data-route="dashboard" class="w-full sm:w-auto justify-center inline-flex items-center gap-1.5 px-4 py-2.5 sm:py-3 text-sm font-semibold text-[#D95D39] hover:underline">
+              <span data-i18n="home_cta_dash">Open Authority Desk</span>
+              <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right: Live Civic Dispatch Feed -->
+        <div class="lg:col-span-5 bg-white border border-stone-300 rounded-xl overflow-hidden shadow-sm">
+          <div class="bg-[#141815] text-[#FAF8F4] px-4 py-3 flex items-center justify-between">
+            <span class="font-mono-code text-xs uppercase tracking-wider" data-i18n="feed_title">Live AI Officer Dispatch</span>
+            <span class="font-mono-code text-[11px] text-emerald-400">● 84% AUTO-ROUTED</span>
+          </div>
+          <div class="divide-y divide-stone-200 text-xs">
+            <div class="p-4 space-y-1">
+              <div class="flex flex-wrap items-center justify-between gap-1.5 font-mono-code text-[11px]">
+                <span class="font-bold text-[#0F3D2E]">#STR-2026-841 · EN</span>
+                <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-semibold">AUTO-DISPATCHED</span>
+              </div>
+              <p class="font-semibold text-[#141815]">Water Supply · Ward 14 Shivaji Nagar</p>
+              <p class="text-stone-500">Matched precedent #STR-2026-790 (88%) · Est. SLA 18h</p>
+            </div>
+            <div class="p-4 space-y-1 bg-amber-50/60">
+              <div class="flex flex-wrap items-center justify-between gap-1.5 font-mono-code text-[11px]">
+                <span class="font-bold text-[#D95D39]">#STR-2026-842 · मराठी</span>
+                <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-900 font-semibold">HUMAN REVIEW</span>
+              </div>
+              <p class="font-semibold text-[#141815]">Vigilance Cell · Counter 3 Bribery</p>
+              <p class="text-stone-600">Sensitivity Rule #4 triggered · PII Redacted · Nodal Hold</p>
+            </div>
+            <div class="p-4 space-y-1">
+              <div class="flex flex-wrap items-center justify-between gap-1.5 font-mono-code text-[11px]">
+                <span class="font-bold text-[#0F3D2E]">#STR-2026-843 · हिन्दी</span>
+                <span class="px-2 py-0.5 rounded bg-stone-200 text-stone-800 font-semibold">DUPLICATE MERGED</span>
+              </div>
+              <p class="font-semibold text-[#141815]">PWD Roads · Station Road Pothole</p>
+              <p class="text-stone-500">93% match with #STR-2026-835 · 4 citizens linked</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Traditional vs Sutra Comparison Strip -->
+      <div class="border-t border-b border-stone-300 py-8 grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="bg-stone-100/80 border border-stone-300 rounded-xl p-6 space-y-3">
+          <span class="font-mono-code text-[11px] uppercase tracking-wider text-stone-500" data-i18n="old_label">Traditional Portal</span>
+          <h3 class="font-serif-display text-xl font-bold text-stone-700" data-i18n="old_title">Submit-and-Wait Black Box</h3>
+          <p class="text-sm text-stone-600 leading-relaxed" data-i18n="old_desc">English-only forms, manual clerk sorting, duplicate tickets clogging queues, zero delay visibility, and no protection for sensitive whistleblowers.</p>
+        </div>
+        <div class="bg-[#0F3D2E] text-[#FAF8F4] rounded-xl p-6 space-y-3">
+          <span class="font-mono-code text-[11px] uppercase tracking-wider text-[#D95D39]" data-i18n="new_label">Sutra Ecosystem</span>
+          <h3 class="font-serif-display text-xl font-bold" data-i18n="new_title">Expert AI Officer + Human Escalation</h3>
+          <p class="text-sm text-[#FAF8F4]/85 leading-relaxed" data-i18n="new_desc">Multilingual voice/text intake, instant precedent lookup, semantic duplicate clustering, policy & PII redaction, SLA delay forecasting, and autonomous notifications.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 2: FILE GRIEVANCE ==================== -->
+    <section id="page-submit" class="hidden fade-in max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-5 sm:space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-stone-300 pb-5">
+        <div>
+          <span class="font-mono-code text-xs uppercase tracking-wider text-[#D95D39]" data-i18n="submit_eyebrow">Multilingual Intake Desk</span>
+          <h1 class="font-serif-display text-3xl font-bold text-[#141815] mt-1" data-i18n="submit_title">File a Grievance</h1>
+        </div>
+        <div class="inline-flex items-center bg-stone-200/70 p-1 rounded-lg border border-stone-300 self-start sm:self-auto">
+          <button type="button" data-mode="district" class="mode-btn px-3 py-1.5 rounded-md text-xs font-semibold transition-all flex items-center gap-1.5">
+            <i data-lucide="landmark" class="w-3.5 h-3.5"></i>
+            <span data-i18n="mode_district">District Portal</span>
+          </button>
+          <button type="button" data-mode="college" class="mode-btn px-3 py-1.5 rounded-md text-xs font-semibold transition-all flex items-center gap-1.5">
+            <i data-lucide="graduation-cap" class="w-3.5 h-3.5"></i>
+            <span data-i18n="mode_college">College Campus</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Left: Intake Form -->
+        <div class="lg:col-span-7 bg-white rounded-xl border border-stone-300 p-5 sm:p-6 space-y-5">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-mono-code text-[11px] uppercase tracking-wider text-stone-500" data-i18n="samples_label">Sample Scenarios (Click to Test)</span>
+              <span class="text-xs text-stone-400">EN / मराठी / हिन्दी</span>
+            </div>
+            <div id="sample-chips" class="flex flex-wrap gap-2"></div>
+          </div>
+
+          <form id="grievance-form" class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-stone-700 mb-1" data-i18n="label_name">Complainant Name</label>
+                <input id="input-name" type="text" class="w-full px-3.5 py-2 rounded-lg border border-stone-300 bg-[#FAF8F4] text-sm focus:outline-none focus:border-[#0F3D2E]" data-i18n-placeholder="ph_name" placeholder="e.g., Aarav Kulkarni" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-stone-700 mb-1" data-i18n="label_location">Ward / Hostel / Location</label>
+                <input id="input-location" type="text" class="w-full px-3.5 py-2 rounded-lg border border-stone-300 bg-[#FAF8F4] text-sm focus:outline-none focus:border-[#0F3D2E]" data-i18n-placeholder="ph_location" placeholder="e.g., Ward 14, Shivaji Nagar" />
+              </div>
+            </div>
+
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                <label class="block text-xs font-semibold text-stone-700" data-i18n="label_complaint">Describe Your Grievance</label>
+                <button type="button" id="voice-btn" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md text-xs font-semibold bg-[#D95D39]/10 text-[#D95D39] border border-[#D95D39]/30 hover:bg-[#D95D39]/20 transition-colors">
+                  <i data-lucide="mic" class="w-3.5 h-3.5"></i>
+                  <span id="voice-btn-text" data-i18n="btn_voice">Voice Input</span>
+                </button>
+              </div>
+              <textarea id="input-text" rows="5" class="w-full px-3.5 py-2.5 rounded-lg border border-stone-300 bg-[#FAF8F4] text-sm leading-relaxed focus:outline-none focus:border-[#0F3D2E]" data-i18n-placeholder="ph_complaint" placeholder="Type or speak in English, Marathi, or Hindi..."></textarea>
+              <div id="voice-status" class="hidden mt-2 flex items-center gap-2 text-xs text-[#D95D39] font-semibold">
+                <span class="w-2 h-2 rounded-full bg-[#D95D39] animate-ping"></span>
+                <span data-i18n="voice_listening">Listening & transcribing multilingual audio...</span>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-stone-200">
+              <label class="inline-flex items-center gap-2 text-xs text-stone-600 cursor-pointer select-none">
+                <input id="input-anon" type="checkbox" class="rounded border-stone-400 text-[#0F3D2E]" />
+                <span data-i18n="label_anon">Protect identity (redact PII before routing)</span>
+              </label>
+              <button type="submit" class="w-full sm:w-auto justify-center inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#0F3D2E] hover:bg-[#0a2b20] text-[#FAF8F4] text-sm font-semibold transition-colors">
+                <i data-lucide="send" class="w-4 h-4"></i>
+                <span data-i18n="btn_submit">Analyze & Dispatch</span>
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Right: Official AI Officer Dossier -->
+        <div class="lg:col-span-5 bg-white rounded-xl border border-stone-300 overflow-hidden">
+          <div class="bg-[#141815] text-[#FAF8F4] px-5 py-3.5 flex items-center justify-between">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+              <h2 class="font-mono-code text-xs uppercase tracking-wider font-semibold" data-i18n="ai_panel_title">AI Officer Dossier</h2>
+            </div>
+            <span id="ai-lang-pill" class="font-mono-code px-2 py-0.5 rounded bg-white/10 text-[11px]">--</span>
+          </div>
+
+          <div id="ai-empty" class="p-10 text-center space-y-2">
+            <i data-lucide="file-text" class="w-8 h-8 text-stone-300 mx-auto"></i>
+            <p class="text-sm font-semibold text-stone-700" data-i18n="ai_empty_title">Awaiting complaint input</p>
+            <p class="text-xs text-stone-500 max-w-xs mx-auto" data-i18n="ai_empty_desc">Type or select a sample to inspect live routing, duplicate checks, policy guardrails, and SLA prediction.</p>
+          </div>
+
+          <div id="ai-results" class="hidden p-5 space-y-3">
+            <div class="p-3.5 rounded-lg bg-[#FAF8F4] border border-stone-300 space-y-1">
+              <div class="flex items-center justify-between">
+                <span class="font-mono-code text-[10px] uppercase tracking-wider text-stone-500" data-i18n="ai_routing">Autonomous Routing</span>
+                <span id="ai-urgency" class="font-mono-code px-2 py-0.5 rounded text-[10px] font-bold"></span>
+              </div>
+              <div class="flex items-center justify-between gap-2">
+                <p id="ai-dept" class="text-sm font-bold text-[#141815]"></p>
+                <span id="ai-confidence" class="font-mono-code text-xs font-semibold text-[#0F3D2E]"></span>
+              </div>
+            </div>
+
+            <div id="ai-dup-box" class="p-3.5 rounded-lg border space-y-1">
+              <span class="font-mono-code text-[10px] uppercase tracking-wider font-bold block" data-i18n="ai_dup_title">Past Case & Duplicate Check</span>
+              <p id="ai-dup-text" class="text-xs leading-relaxed"></p>
+            </div>
+
+            <div id="ai-policy-box" class="p-3.5 rounded-lg border space-y-1">
+              <span class="font-mono-code text-[10px] uppercase tracking-wider font-bold block" data-i18n="ai_policy_title">Policy & Sensitivity Rule</span>
+              <p id="ai-policy-text" class="text-xs leading-relaxed"></p>
+            </div>
+
+            <div class="p-3.5 rounded-lg bg-[#FAF8F4] border border-stone-300 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3">
+              <div>
+                <span class="font-mono-code text-[10px] uppercase tracking-wider text-stone-500" data-i18n="ai_sla_title">Predicted Resolution</span>
+                <p id="ai-sla-text" class="text-sm font-bold text-[#141815] mt-0.5"></p>
+              </div>
+              <div class="sm:text-right">
+                <span class="font-mono-code text-[10px] uppercase tracking-wider text-stone-500" data-i18n="ai_action_mode">Execution</span>
+                <p id="ai-exec-mode" class="text-xs font-bold mt-0.5"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 3: TRACK CASE ==================== -->
+    <section id="page-track" class="hidden fade-in max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-5 sm:space-y-6">
+      <div class="bg-white rounded-xl border border-stone-300 p-5 sm:p-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <span class="font-mono-code text-xs uppercase tracking-wider text-[#D95D39]" data-i18n="track_eyebrow">Citizen & Student Tracker</span>
+            <h1 class="font-serif-display text-2xl sm:text-3xl font-bold text-[#141815] mt-0.5" data-i18n="track_title">Track Case Progress</h1>
+          </div>
+          <form id="track-form" class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 w-full sm:w-auto">
+            <input id="track-input" type="text" class="font-mono-code flex-1 sm:w-52 px-3.5 py-2 rounded-lg border border-stone-300 bg-[#FAF8F4] text-sm focus:outline-none focus:border-[#0F3D2E]" placeholder="STR-2026-841" />
+            <button type="submit" class="px-4 py-2 rounded-lg bg-[#0F3D2E] hover:bg-[#0a2b20] text-[#FAF8F4] text-sm font-semibold transition-colors" data-i18n="btn_track">Track</button>
+          </form>
+        </div>
+        <div id="track-quick-chips" class="flex flex-wrap gap-2 mt-4"></div>
+      </div>
+
+      <div id="track-detail" class="bg-white rounded-xl border border-stone-300 p-5 sm:p-6"></div>
+    </section>
+
+    <!-- ==================== PAGE 4: AUTHORITY DESK & PROGRESS TRACKING ==================== -->
+    <section id="page-dashboard" class="hidden fade-in max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-5 sm:space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-stone-300 pb-5">
+        <div>
+          <span class="font-mono-code text-xs uppercase tracking-wider text-[#D95D39]" data-i18n="dash_eyebrow">Command & Progress Center</span>
+          <h1 class="font-serif-display text-3xl font-bold text-[#141815] mt-0.5" data-i18n="dash_title">Authority Dashboard</h1>
+        </div>
+        <div class="flex items-center gap-2">
+          <span id="officer-session-pill" class="font-mono-code px-3 py-1.5 rounded-lg bg-stone-200/80 text-[#141815] text-xs font-semibold border border-stone-300">Nodal Officer View</span>
+          <button type="button" id="export-csv-btn" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#141815] hover:bg-[#0F3D2E] text-[#FAF8F4] text-xs font-semibold transition-colors">
+            <i data-lucide="download" class="w-3.5 h-3.5"></i>
+            <span data-i18n="btn_export">Export CSV</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- KPI Strip -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <div class="bg-white p-4 rounded-xl border border-stone-300">
+          <p class="font-mono-code text-[11px] uppercase text-stone-500" data-i18n="kpi_total">Total Cases</p>
+          <p id="kpi-total" class="font-serif-display text-3xl font-bold text-[#141815] mt-1">0</p>
+        </div>
+        <div class="bg-white p-4 rounded-xl border border-stone-300">
+          <p class="font-mono-code text-[11px] uppercase text-stone-500" data-i18n="kpi_auto">Auto-Routed</p>
+          <p id="kpi-auto" class="font-serif-display text-3xl font-bold text-[#0F3D2E] mt-1">0</p>
+        </div>
+        <div class="bg-white p-4 rounded-xl border border-stone-300">
+          <p class="font-mono-code text-[11px] uppercase text-stone-500" data-i18n="kpi_review">Human Review</p>
+          <p id="kpi-review" class="font-serif-display text-3xl font-bold text-[#D95D39] mt-1">0</p>
+        </div>
+        <div class="bg-white p-4 rounded-xl border border-stone-300">
+          <p class="font-mono-code text-[11px] uppercase text-stone-500" data-i18n="kpi_dup">Duplicates Merged</p>
+          <p id="kpi-dup" class="font-serif-display text-3xl font-bold text-stone-700 mt-1">0</p>
+        </div>
+      </div>
+
+      <!-- Department Progress Tracking -->
+      <div class="bg-white rounded-xl border border-stone-300 p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="font-serif-display text-lg font-bold text-[#141815]" data-i18n="dept_progress_title">Department Resolution & SLA Progress</h2>
+          <span class="font-mono-code text-xs text-stone-500" data-i18n="dept_progress_sub">LIVE COMPLETION</span>
+        </div>
+        <div id="dept-progress-bars" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </div>
+
+      <!-- Human Review & Redressal Queue -->
+      <div class="bg-white rounded-xl border border-stone-300 p-5 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <h2 class="font-serif-display text-lg font-bold text-[#141815]" data-i18n="queue_title">Human-in-the-Loop & Dispatch Queue</h2>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button type="button" data-filter="all" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all" data-i18n="filter_all">All</button>
+            <button type="button" data-filter="review" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all" data-i18n="filter_review">Human Review</button>
+            <button type="button" data-filter="auto" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all" data-i18n="filter_auto">Auto-Routed</button>
+            <button type="button" data-filter="duplicate" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all" data-i18n="filter_dup">Merged</button>
+          </div>
+        </div>
+        <div id="queue-list" class="space-y-3"></div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 5: LOGIN ==================== -->
+    <section id="page-login" class="hidden fade-in max-w-4xl mx-auto px-4 sm:px-6 py-6 sm:py-12">
+      <div class="bg-white rounded-xl border border-stone-300 overflow-hidden grid grid-cols-1 md:grid-cols-12">
+        <div class="md:col-span-5 bg-[#0F3D2E] text-[#FAF8F4] p-5 sm:p-7 flex flex-col justify-between space-y-5 sm:space-y-6">
+          <div class="space-y-3">
+            <span class="font-mono-code text-[11px] uppercase tracking-wider text-[#D95D39]">SUTRA AUTH</span>
+            <h2 class="font-serif-display text-2xl font-bold" data-i18n="login_side_title">Unified Civic & Campus Access</h2>
+            <p class="text-xs text-[#FAF8F4]/80 leading-relaxed" data-i18n="login_side_desc">
+              Citizens & students can track personal filings; Nodal Officers can approve high-risk escalations and monitor department SLAs.
+            </p>
+          </div>
+          <div class="space-y-2 pt-4 border-t border-white/15">
+            <p class="font-mono-code text-[10px] uppercase tracking-wider text-[#FAF8F4]/70" data-i18n="login_demo_hint">Instant Hackathon Demo</p>
+            <button type="button" id="demo-citizen-btn" class="w-full py-2 px-3 rounded-lg bg-white/10 hover:bg-white/20 text-left text-xs font-medium transition-colors" data-i18n="login_demo_citizen">Demo: Citizen / Student</button>
+            <button type="button" id="demo-officer-btn" class="w-full py-2 px-3 rounded-lg bg-[#D95D39] hover:bg-[#c24e2c] text-left text-xs font-semibold transition-colors" data-i18n="login_demo_officer">Demo: Nodal Grievance Officer</button>
+          </div>
+        </div>
+
+        <div class="md:col-span-7 p-5 sm:p-9 space-y-5 sm:space-y-6">
+          <div class="flex items-center bg-stone-100 p-1 rounded-lg border border-stone-300">
+            <button type="button" data-role="citizen" class="role-tab flex-1 py-2 rounded-md text-xs font-semibold transition-all" data-i18n="role_citizen">Citizen / Student</button>
+            <button type="button" data-role="officer" class="role-tab flex-1 py-2 rounded-md text-xs font-semibold transition-all" data-i18n="role_officer">Grievance Officer</button>
+          </div>
+
+          <form id="login-form" class="space-y-4">
+            <div>
+              <label id="login-id-label" class="block text-xs font-semibold text-stone-700 mb-1" data-i18n="login_phone">Mobile Number or Roll No.</label>
+              <input id="login-id" type="text" required class="w-full px-3.5 py-2.5 rounded-lg border border-stone-300 bg-[#FAF8F4] text-sm focus:outline-none focus:border-[#0F3D2E]" placeholder="+91 98XXX XXXXX" />
+            </div>
+            <div>
+              <label id="login-secret-label" class="block text-xs font-semibold text-stone-700 mb-1" data-i18n="login_otp">OTP / Passcode</label>
+              <input id="login-secret" type="password" required class="w-full px-3.5 py-2.5 rounded-lg border border-stone-300 bg-[#FAF8F4] text-sm focus:outline-none focus:border-[#0F3D2E]" placeholder="••••••" />
+            </div>
+            <button type="submit" class="w-full py-2.5 rounded-lg bg-[#141815] hover:bg-[#0F3D2E] text-[#FAF8F4] text-sm font-semibold transition-colors" data-i18n="login_submit">Sign In to Sutra</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-stone-300 bg-white mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-stone-500 text-center sm:text-left">
+      <div class="flex items-center gap-2">
+        <span class="font-serif-display font-bold text-[#141815]">Sutra (सूत्र)</span>
+        <span>·</span>
+        <span data-i18n="footer_tag">Agentic AI Grievance Redressal Ecosystem</span>
+      </div>
+      <div class="flex items-center gap-4">
+        <a href="#home" data-route="home" class="hover:text-[#0F3D2E]" data-i18n="nav_home">Overview</a>
+        <a href="#submit" data-route="submit" class="hover:text-[#0F3D2E]" data-i18n="nav_submit">File Grievance</a>
+        <a href="#track" data-route="track" class="hover:text-[#0F3D2E]" data-i18n="nav_track">Track Case</a>
+        <a href="#dashboard" data-route="dashboard" class="hover:text-[#0F3D2E]" data-i18n="nav_dashboard">Authority Desk</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden max-w-sm bg-[#141815] text-[#FAF8F4] px-4 py-3 rounded-lg shadow-xl text-sm flex items-center gap-2.5 border border-stone-700">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+    <span id="toast-msg"></span>
+  </div>
+
+  <script>
+    const I18N = {
+      en: {
+        top_banner: "SUTRA AGENTIC DISPATCH · DISTRICT & CAMPUS REDRESSAL",
+        brand_sub: "Expert Grievance Officer AI",
+        nav_home: "Overview",
+        nav_submit: "File Grievance",
+        nav_track: "Track Case",
+        nav_dashboard: "Authority Desk",
+        nav_login: "Sign In",
+        home_badge: "Autonomous Civic & Campus Redressal",
+        home_hero_title: "Grievances deserve an expert officer, not a waiting queue.",
+        home_hero_desc: "Sutra listens in English, Marathi, or Hindi, consults past precedents, merges duplicates, enforces sensitivity guardrails, predicts SLA delays, and routes cases autonomously—escalating to humans only when risk is high.",
+        home_cta_file: "File a Grievance",
+        home_cta_track: "Track Case",
+        home_cta_dash: "Open Authority Desk",
+        feed_title: "Live AI Officer Dispatch",
+        old_label: "Traditional Portal",
+        old_title: "Submit-and-Wait Black Box",
+        old_desc: "English-only forms, manual clerk sorting, duplicate tickets clogging queues, zero delay visibility, and no protection for sensitive whistleblowers.",
+        new_label: "Sutra Ecosystem",
+        new_title: "Expert AI Officer + Human Escalation",
+        new_desc: "Multilingual voice/text intake, instant precedent lookup, semantic duplicate clustering, policy & PII redaction, SLA delay forecasting, and autonomous notifications.",
+        submit_eyebrow: "Multilingual Intake Desk",
+        submit_title: "File a Grievance",
+        mode_district: "District Portal",
+        mode_college: "College Campus",
+        samples_label: "Sample Scenarios (Click to Test)",
+        label_name: "Complainant Name",
+        ph_name: "e.g., Aarav Kulkarni (or Anonymous)",
+        label_location: "Ward / Hostel / Location",
+        ph_location: "e.g., Ward 14, Shivaji Nagar",
+        label_complaint: "Describe Your Grievance",
+        ph_complaint: "Type or speak in English, Marathi, or Hindi...",
+        btn_voice: "Voice Input",
+        btn_voice_stop: "Stop Mic",
+        voice_listening: "Listening & transcribing multilingual audio...",
+        label_anon: "Protect identity (redact PII before routing)",
+        btn_submit: "Analyze & Dispatch",
+        ai_panel_title: "AI Officer Dossier",
+        ai_empty_title: "Awaiting complaint input",
+        ai_empty_desc: "Type or select a sample to inspect live routing, duplicate checks, policy guardrails, and SLA prediction.",
+        ai_routing: "Autonomous Routing",
+        ai_dup_title: "Past Case & Duplicate Check",
+        ai_policy_title: "Policy & Sensitivity Rule",
+        ai_sla_title: "Predicted Resolution",
+        ai_action_mode: "Execution",
+        exec_auto: "Autonomous Dispatch",
+        exec_human: "Held for Human Review",
+        track_eyebrow: "Citizen & Student Tracker",
+        track_title: "Track Case Progress",
+        btn_track: "Track",
+        dash_eyebrow: "Command & Progress Center",
+        dash_title: "Authority Dashboard",
+        btn_export: "Export CSV",
+        kpi_total: "Total Cases",
+        kpi_auto: "Auto-Routed",
+        kpi_review: "Human Review",
+        kpi_dup: "Duplicates Merged",
+        dept_progress_title: "Department Resolution & SLA Progress",
+        dept_progress_sub: "LIVE COMPLETION",
+        queue_title: "Human-in-the-Loop & Dispatch Queue",
+        filter_all: "All",
+        filter_review: "Human Review",
+        filter_auto: "Auto-Routed",
+        filter_dup: "Merged",
+        approve_btn: "Approve & Route",
+        resolve_btn: "Mark Resolved",
+        view_btn: "Inspect",
+        status_review: "Human Review Required",
+        status_auto: "Auto-Routed",
+        status_dup: "Duplicate Merged",
+        status_resolved: "Resolved",
+        login_side_title: "Unified Civic & Campus Access",
+        login_side_desc: "Citizens & students can track personal filings; Nodal Officers can approve high-risk escalations and monitor department SLAs.",
+        login_demo_hint: "Instant Hackathon Demo",
+        login_demo_citizen: "Demo: Citizen / Student",
+        login_demo_officer: "Demo: Nodal Grievance Officer",
+        role_citizen: "Citizen / Student",
+        role_officer: "Grievance Officer",
+        login_phone: "Mobile Number or Roll No.",
+        login_officer_id: "Officer / Department ID",
+        login_otp: "OTP / Passcode",
+        login_pass: "Password",
+        login_submit: "Sign In to Sutra",
+        footer_tag: "Agentic AI Grievance Redressal Ecosystem",
+        toast_submitted: "Case analyzed & ticket dispatched!",
+        toast_approved: "Approved by Officer & dispatched.",
+        toast_resolved: "Case marked Resolved & citizen notified.",
+        toast_exported: "Exported sutra_queue.csv",
+        toast_login: "Signed in to Sutra!",
+        not_found: "Case ID not found. Try one of the quick-select IDs above."
+      },
+      mr: {
+        top_banner: "सूत्र एजंटिक प्रणाली · जिल्हा व महाविद्यालय तक्रार निवारण",
+        brand_sub: "तज्ज्ञ तक्रार अधिकारी AI",
+        nav_home: "मुख्यपृष्ठ",
+        nav_submit: "तक्रार नोंदवा",
+        nav_track: "प्रगती पहा",
+        nav_dashboard: "अधिकारी कक्ष",
+        nav_login: "लॉगिन",
+        home_badge: "स्वायत्त नागरी व परिसर निवारण",
+        home_hero_title: "तक्रारींना प्रतीक्षेची रांग नाही, तर तज्ज्ञ अधिकाऱ्याची गरज आहे.",
+        home_hero_desc: "सूत्र मराठी, हिंदी आणि इंग्रजी आवाज/मजकूर समजते, जुनी प्रकरणे तपासते, डुप्लिकेट एकत्र करते, संवेदनशीलता नियम लागू करते आणि जोखीम असल्यासच अधिकाऱ्यांकडे पाठवते.",
+        home_cta_file: "तक्रार नोंदवा",
+        home_cta_track: "प्रगती पहा",
+        home_cta_dash: "अधिकारी कक्ष उघडा",
+        feed_title: "थेट AI अधिकारी कार्यवाही",
+        old_label: "पारंपारिक पोर्टल",
+        old_title: "तक्रार द्या आणि वाट पहा",
+        old_desc: "केवळ इंग्रजी फॉर्म, मानवी वर्गवारीत विलंब, डुप्लिकेट तक्रारींचा ढीग आणि संवेदनशील तक्रारींसाठी गोपनीयतेचा अभाव.",
+        new_label: "सूत्र प्रणाली",
+        new_title: "तज्ज्ञ AI अधिकारी + मानवी मंजुरी",
+        new_desc: "बहुभाषिक आवाज/मजकूर, मागील प्रकरणांचा संदर्भ, डुप्लिकेट एकत्रीकरण, PII गोपनीयता आणि स्वयंचलित सूचना.",
+        submit_eyebrow: "बहुभाषिक तक्रार कक्ष",
+        submit_title: "तक्रार नोंदवा",
+        mode_district: "जिल्हा पोर्टल",
+        mode_college: "महाविद्यालय परिसर",
+        samples_label: "नमुना तक्रारी (तपासण्यासाठी क्लिक करा)",
+        label_name: "तक्रारदाराचे नाव",
+        ph_name: "उदा. आरव कुलकर्णी (किंवा निनावी)",
+        label_location: "प्रभाग / वसतिगृह / ठिकाण",
+        ph_location: "उदा. प्रभाग १४, शिवाजी नगर",
+        label_complaint: "तुमची तक्रार सविस्तर लिहा",
+        ph_complaint: "मराठी, हिंदी किंवा इंग्रजीमध्ये लिहा किंवा बोला...",
+        btn_voice: "व्हॉइस इनपुट",
+        btn_voice_stop: "माइक थांबवा",
+        voice_listening: "बहुभाषिक आवाज ऐकत आहे...",
+        label_anon: "ओळख लपवा (PII सुरक्षित करा)",
+        btn_submit: "विश्लेषण करा आणि पाठवा",
+        ai_panel_title: "AI अधिकारी फायलींग",
+        ai_empty_title: "तक्रारीची प्रतीक्षा करत आहे",
+        ai_empty_desc: "डुप्लिकेट तपासणी, धोरण नियम आणि SLA अंदाज पाहण्यासाठी टाइप करा किंवा नमुना निवडा.",
+        ai_routing: "स्वयंचलित वर्गवारी",
+        ai_dup_title: "मागील प्रकरणे आणि डुप्लिकेट",
+        ai_policy_title: "धोरण आणि संवेदनशीलता नियम",
+        ai_sla_title: "अपेक्षित निवारण",
+        ai_action_mode: "कार्यान्वयन",
+        exec_auto: "स्वयंचलित पाठवले",
+        exec_human: "मानवी पुनरावलोकनासाठी राखीव",
+        track_eyebrow: "नागरिक आणि विद्यार्थी मागोवा",
+        track_title: "तक्रार प्रगती पहा",
+        btn_track: "तपासा",
+        dash_eyebrow: "नियंत्रण आणि प्रगती कक्ष",
+        dash_title: "अधिकारी डॅशबोर्ड",
+        btn_export: "CSV डाउनलोड",
+        kpi_total: "एकूण प्रकरणे",
+        kpi_auto: "स्वयंचलित",
+        kpi_review: "मानवी पुनरावलोकन",
+        kpi_dup: "डुप्लिकेट एकत्रित",
+        dept_progress_title: "विभागनिहाय निवारण आणि SLA प्रगती",
+        dept_progress_sub: "थेट पूर्णता",
+        queue_title: "मानवी पुनरावलोकन आणि वर्गवारी यादी",
+        filter_all: "सर्व",
+        filter_review: "मानवी पुनरावलोकन",
+        filter_auto: "स्वयंचलित",
+        filter_dup: "एकत्रित",
+        approve_btn: "मंजूर करा आणि पाठवा",
+        resolve_btn: "निवारण पूर्ण",
+        view_btn: "पहा",
+        status_review: "मानवी पुनरावलोकन आवश्यक",
+        status_auto: "स्वयंचलित पाठवले",
+        status_dup: "डुप्लिकेट एकत्रित",
+        status_resolved: "निवारण झाले",
+        login_side_title: "युनिफाइड नागरी व परिसर प्रवेश",
+        login_side_desc: "नागरिक व विद्यार्थी तक्रारी पाहू शकतात; नोडल अधिकारी जोखमीच्या तक्रारी मंजूर करू शकतात.",
+        login_demo_hint: "त्वरित हॅकाथॉन डेमो",
+        login_demo_citizen: "डेमो: नागरिक / विद्यार्थी",
+        login_demo_officer: "डेमो: नोडल अधिकारी",
+        role_citizen: "नागरिक / विद्यार्थी",
+        role_officer: "तक्रार अधिकारी",
+        login_phone: "मोबाईल नंबर किंवा रोल नंबर",
+        login_officer_id: "अधिकारी / विभाग आयडी",
+        login_otp: "OTP / पासकोड",
+        login_pass: "पासवर्ड",
+        login_submit: "सूत्र मध्ये प्रवेश करा",
+        footer_tag: "बुद्धिमान तक्रार निवारण प्रणाली",
+        toast_submitted: "तक्रार नोंदवली आणि विश्लेषण पूर्ण झाले!",
+        toast_approved: "अधिकाऱ्याने मंजुरी दिली व पाठवले.",
+        toast_resolved: "तक्रार निकाली काढली आणि कळवले.",
+        toast_exported: "sutra_queue.csv डाउनलोड झाले",
+        toast_login: "सूत्र मध्ये लॉगिन यशस्वी!",
+        not_found: "तक्रार क्रमांक सापडला नाही."
+      },
+      hi: {
+        top_banner: "सूत्र एजेंटिक प्रणाली · जिला एवं कॉलेज शिकायत निवारण",
+        brand_sub: "विशेषज्ञ शिकायत अधिकारी AI",
+        nav_home: "होम",
+        nav_submit: "शिकायत दर्ज करें",
+        nav_track: "प्रगति देखें",
+        nav_dashboard: "अधिकारी कक्ष",
+        nav_login: "लॉगिन",
+        home_badge: "स्वायत्त नागरिक एवं परिसर निवारण",
+        home_hero_title: "शिकायतों को इंतज़ार की कतार नहीं, एक विशेषज्ञ अधिकारी चाहिए।",
+        home_hero_desc: "सूत्र हिन्दी, मराठी और अंग्रेज़ी में आवाज़ व टेक्स्ट समझता है, पुराने मामले देखता है, डुप्लिकेट मर्ज करता है, नीति नियम लागू करता है और केवल उच्च जोखिम पर मानव समीक्षा मांगता है।",
+        home_cta_file: "शिकायत दर्ज करें",
+        home_cta_track: "प्रगति देखें",
+        home_cta_dash: "अधिकारी कक्ष खोलें",
+        feed_title: "लाइव AI अधिकारी प्रेषण",
+        old_label: "पारंपरिक पोर्टल",
+        old_title: "दर्ज करें और इंतज़ार करें",
+        old_desc: "केवल अंग्रेज़ी फॉर्म, मैन्युअल छंटाई में देरी, डुप्लिकेट शिकायतों का अंबार और संवेदनशील मामलों में गोपनीयता का अभाव।",
+        new_label: "सूत्र प्रणाली",
+        new_title: "विशेषज्ञ AI अधिकारी + मानव समीक्षा",
+        new_desc: "बहुभाषी आवाज़/टेक्स्ट, पिछले मामलों का संदर्भ, डुप्लिकेट क्लस्टरिंग, PII सुरक्षा और स्वचालित सूचनाएँ।",
+        submit_eyebrow: "बहुभाषी शिकायत डेस्क",
+        submit_title: "शिकायत दर्ज करें",
+        mode_district: "जिला पोर्टल",
+        mode_college: "कॉलेज परिसर",
+        samples_label: "उदाहरण शिकायतें (परीक्षण के लिए क्लिक करें)",
+        label_name: "शिकायतकर्ता का नाम",
+        ph_name: "उदा. आरव कुलकर्णी (या गुमनाम)",
+        label_location: "वार्ड / छात्रावास / स्थान",
+        ph_location: "उदा. वार्ड 14, शिवाजी नगर",
+        label_complaint: "अपनी शिकायत लिखें",
+        ph_complaint: "हिन्दी, मराठी या अंग्रेज़ी में लिखें या बोलें...",
+        btn_voice: "वॉइस इनपुट",
+        btn_voice_stop: "माइक रोकें",
+        voice_listening: "बहुभाषी ऑडियो सुन रहा है...",
+        label_anon: "पहचान सुरक्षित रखें (PII छिपाएँ)",
+        btn_submit: "विश्लेषण करें और भेजें",
+        ai_panel_title: "AI अधिकारी डोजियर",
+        ai_empty_title: "शिकायत की प्रतीक्षा है",
+        ai_empty_desc: "रूटिंग, डुप्लिकेट जांच, नीति नियम और SLA अनुमान देखने के लिए लिखें या उदाहरण चुनें।",
+        ai_routing: "स्वचालित रूटिंग",
+        ai_dup_title: "पिछले मामले और डुप्लिकेट",
+        ai_policy_title: "नीति और संवेदनशीलता नियम",
+        ai_sla_title: "अनुमानित समाधान",
+        ai_action_mode: "निष्पादन",
+        exec_auto: "स्वचालित प्रेषण",
+        exec_human: "मानव समीक्षा हेतु रोका गया",
+        track_eyebrow: "नागरिक एवं छात्र ट्रैकर",
+        track_title: "मामले की प्रगति देखें",
+        btn_track: "ट्रैक करें",
+        dash_eyebrow: "कमांड एवं प्रगति केंद्र",
+        dash_title: "अधिकारी डैशबोर्ड",
+        btn_export: "CSV निर्यात",
+        kpi_total: "कुल मामले",
+        kpi_auto: "स्वतः रूट",
+        kpi_review: "मानव समीक्षा",
+        kpi_dup: "डुप्लिकेट मर्ज",
+        dept_progress_title: "विभागवार समाधान एवं SLA प्रगति",
+        dept_progress_sub: "लाइव पूर्णता",
+        queue_title: "मानव समीक्षा एवं प्रेषण कतार",
+        filter_all: "सभी",
+        filter_review: "मानव समीक्षा",
+        filter_auto: "स्वतः रूट",
+        filter_dup: "मर्ज",
+        approve_btn: "स्वीकृत करें और भेजें",
+        resolve_btn: "समाधान पूर्ण",
+        view_btn: "देखें",
+        status_review: "मानव समीक्षा आवश्यक",
+        status_auto: "स्वतः भेजा गया",
+        status_dup: "डुप्लिकेट मर्ज",
+        status_resolved: "समाधान हो गया",
+        login_side_title: "एकीकृत नागरिक एवं परिसर प्रवेश",
+        login_side_desc: "नागरिक और छात्र अपनी शिकायतें ट्रैक कर सकते हैं; नोडल अधिकारी उच्च-जोखिम मामलों को स्वीकृत कर सकते हैं।",
+        login_demo_hint: "त्वरित हैकथॉन डेमो",
+        login_demo_citizen: "डेमो: नागरिक / छात्र",
+        login_demo_officer: "डेमो: नोडल अधिकारी",
+        role_citizen: "नागरिक / छात्र",
+        role_officer: "शिकायत अधिकारी",
+        login_phone: "मोबाइल नंबर या रोल नंबर",
+        login_officer_id: "अधिकारी / विभाग आईडी",
+        login_otp: "OTP / पासकोड",
+        login_pass: "पासवर्ड",
+        login_submit: "सूत्र में साइन इन करें",
+        footer_tag: "बुद्धिमान शिकायत निवारण प्रणाली",
+        toast_submitted: "शिकायत विश्लेषित और दर्ज हो गई!",
+        toast_approved: "अधिकारी द्वारा स्वीकृत और भेजा गया।",
+        toast_resolved: "शिकायत हल हो गई और सूचित किया गया।",
+        toast_exported: "sutra_queue.csv डाउनलोड हो गया",
+        toast_login: "सूत्र में लॉगिन सफल!",
+        not_found: "टिकट नहीं मिला।"
+      }
+    };
+
+    const SAMPLES = {
+      district: {
+        en: [
+          { label: "Water Contamination", location: "Ward 14, Shivaji Nagar", text: "Drinking water from the municipal tap smells like sewage since yesterday morning. Children in our lane are falling sick." },
+          { label: "Duplicate Pothole", location: "Station Road, Near Bus Stand", text: "Large pothole on Station Road near the main bus stand causing traffic jams and two-wheeler accidents." },
+          { label: "Sensitive: Bribe & Threat", location: "District Office Counter 3", text: "A clerk at Counter 3 demanded a bribe and threatened to cancel my widow pension file if I complain." }
+        ],
+        mr: [
+          { label: "दूषित पाणीपुरवठा", location: "प्रभाग १४, शिवाजी नगर", text: "काल सकाळपासून नळाला गटाराच्या पाण्यासारखे घाण पाणी येत आहे. गल्लीतील लहान मुले आजारी पडत आहेत." },
+          { label: "खड्ड्यांची तक्रार (डुप्लिकेट)", location: "स्टेशन रोड, बस स्टँड जवळ", text: "स्टेशन रोडवर मुख्य बस स्टँडजवळ मोठा खड्डा पडला असून रोज अपघात होत आहेत." },
+          { label: "संवेदनशील: लाच व धमकी", location: "जिल्हा कार्यालय खिडकी ३", text: "पेन्शन फाईल मंजूर करण्यासाठी खिडकी क्रमांक ३ वरील कर्मचाऱ्याने लाचेची मागणी केली आणि तक्रार केल्यास फाईल रद्द करण्याची धमकी दिली." }
+        ],
+        hi: [
+          { label: "दूषित पेयजल", location: "वार्ड 14, शिवाजी नगर", text: "कल सुबह से नगर निगम के नल से नाले जैसा बदबूदार पानी आ रहा है। मोहल्ले के बच्चे बीमार पड़ रहे हैं।" },
+          { label: "गड्ढे की शिकायत (डुप्लिकेट)", location: "स्टेशन रोड, बस स्टैंड के पास", text: "स्टेशन रोड पर मुख्य बस स्टैंड के पास बड़ा गड्ढा है जिससे रोज़ दुर्घटनाएँ हो रही हैं।" },
+          { label: "संवेदनशील: रिश्वत व धमकी", location: "जिला कार्यालय काउंटर 3", text: "पेंशन फाइल पास करने के लिए काउंटर 3 के बाबू ने रिश्वत मांगी और शिकायत करने पर फाइल रद्द करने की धमकी दी।" }
+        ]
+      },
+      college: {
+        en: [
+          { label: "Hostel Wi-Fi & Power", location: "Boys Hostel Block B", text: "Frequent power cuts and zero Wi-Fi in Block B for 3 days, affecting our upcoming semester exam submissions." },
+          { label: "Scholarship Delay", location: "Accounts & Scholarship Cell", text: "My post-matric scholarship disbursement has been stuck at verification stage for 45 days without any update." },
+          { label: "Sensitive: Ragging Alert", location: "Hostel Mess / Ground", text: "Senior students threatened first-year students near the mess last night and forced them to stay awake." }
+        ],
+        mr: [
+          { label: "वसतिगृह वीज व वाय-फाय", location: "मुलांचे वसतिगृह ब्लॉक B", text: "ब्लॉक B मध्ये ३ दिवसांपासून सतत वीज जात आहे आणि वाय-फाय बंद आहे, परीक्षा फॉर्म भरण्यात अडचण येत आहे." },
+          { label: "शिष्यवृत्ती विलंब", location: "शिष्यवृत्ती विभाग", text: "माझी शिष्यवृत्ती ४५ दिवसांपासून पडताळणी टप्प्यावर अडकली आहे, कोणतीही सूचना मिळालेली नाही." },
+          { label: "संवेदनशील: रॅगिंग तक्रार", location: "वसतिगृह मेस जवळ", text: "काल रात्री मेसजवळ काही वरिष्ठ विद्यार्थ्यांनी प्रथम वर्षाच्या विद्यार्थ्यांना दमदाटी व रॅगिंग केली." }
+        ],
+        hi: [
+          { label: "हॉस्टल बिजली व वाई-फाई", location: "बॉयज़ हॉस्टल ब्लॉक B", text: "ब्लॉक B में 3 दिनों से लगातार बिजली कट रही है और वाई-फाई बंद है, सेमेस्टर परीक्षा फॉर्म भरने में दिक्कत हो रही है।" },
+          { label: "छात्रवृत्ति में देरी", location: "छात्रवृत्ति प्रकोष्ठ", text: "मेरी पोस्ट-मैट्रिक छात्रवृत्ति 45 दिनों से वेरिफिकेशन पर अटकी है और कोई अपडेट नहीं मिला है।" },
+          { label: "संवेदनशील: रैगिंग शिकायत", location: "हॉस्टल मेस के पास", text: "कल रात मेस के पास कुछ सीनियर छात्रों ने प्रथम वर्ष के छात्रों को धमकाया और रैगिंग की।" }
+        ]
+      }
+    };
+
+    const INITIAL_TICKETS = [
+      {
+        id: "STR-2026-841", mode: "district", name: "Sunita Deshmukh", location: "Ward 14, Shivaji Nagar",
+        text: "Drinking water pipeline contamination near Shivaji Nagar lane 4.", detectedLang: "EN",
+        dept: "Water Supply & Public Health", urgency: "High", confidence: 94, sla: "18 hrs (Expedited)", stage: 3,
+        duplicateNote: "Similar case #STR-2026-790 (Ward 12 pipe leak) resolved in 16 hrs via valve isolation.",
+        policyNote: "Public Health Priority Rule triggered: Auto-dispatched to Junior Engineer + SMS alert sent.",
+        status: "auto", needsHuman: false,
+        timeline: [
+          "10:02 AM — Complaint parsed (EN) & PII verified.",
+          "10:02 AM — Precedent #STR-2026-790 matched (88% similarity).",
+          "10:03 AM — Auto-routed to Water Supply & Public Health; SMS sent to citizen."
+        ]
+      },
+      {
+        id: "STR-2026-842", mode: "district", name: "[Redacted — Whistleblower]", location: "District Office Counter 3",
+        text: "पेन्शन फाईलसाठी लाचेची मागणी आणि धमकी.", detectedLang: "मराठी",
+        dept: "Vigilance & Anti-Corruption Cell", urgency: "Critical", confidence: 76, sla: "24 hrs (Human Esc.)", stage: 2,
+        duplicateNote: "No active duplicate found. 1 historical vigilance case in same office.",
+        policyNote: "Sensitivity Rule #4 (Bribery/Threat): Identity redacted; held for Nodal Officer human review.",
+        status: "review", needsHuman: true,
+        timeline: [
+          "11:15 AM — Marathi voice transcript ingested.",
+          "11:15 AM — Sensitivity Rule #4 triggered (Vigilance/Threat).",
+          "11:16 AM — PII redacted; queued for Nodal Officer approval."
+        ]
+      },
+      {
+        id: "STR-2026-843", mode: "district", name: "Rohan Jadhav", location: "Station Road, Near Bus Stand",
+        text: "स्टेशन रोड पर बस स्टैंड के पास बड़ा गड्ढा है।", detectedLang: "हिन्दी",
+        dept: "Public Works (PWD Roads)", urgency: "Medium", confidence: 91, sla: "36 hrs (Clustered)", stage: 3,
+        duplicateNote: "93% match with active ticket #STR-2026-835 (Station Road). Merged into cluster (4 citizens).",
+        policyNote: "Duplicate Merge Rule: Citizen subscribed to #STR-2026-835 updates automatically.",
+        status: "duplicate", needsHuman: false,
+        timeline: [
+          "12:40 PM — Hindi complaint analyzed.",
+          "12:40 PM — Detected 93% semantic duplicate with #STR-2026-835.",
+          "12:41 PM — Merged into road repair cluster & notification linked."
+        ]
+      },
+      {
+        id: "STR-2026-844", mode: "college", name: "[Redacted — Student]", location: "Hostel Mess / Ground",
+        text: "Senior students threatened first-year students near the mess last night.", detectedLang: "EN",
+        dept: "Anti-Ragging Committee & Dean", urgency: "Critical", confidence: 82, sla: "4 hrs (Zero-Tolerance)", stage: 2,
+        duplicateNote: "No duplicate; flagged as urgent first-instance campus safety incident.",
+        policyNote: "UGC Anti-Ragging Policy: Mandatory human review by Dean + Warden within 4 hours.",
+        status: "review", needsHuman: true,
+        timeline: [
+          "01:10 PM — Complaint flagged under UGC Anti-Ragging policy.",
+          "01:10 PM — Student identity masked automatically.",
+          "01:11 PM — Escalated to Dean & Anti-Ragging Squad for immediate review."
+        ]
+      }
+    ];
+
+    const DEPT_PROGRESS = [
+      { name: "Water Supply & Public Health", resolved: 42, total: 48, slaHealth: "94% On-Time", color: "bg-[#0F3D2E]" },
+      { name: "Public Works (PWD Roads)", resolved: 29, total: 40, slaHealth: "78% On-Time (Monsoon Delay)", color: "bg-[#D95D39]" },
+      { name: "Vigilance & Anti-Corruption Cell", resolved: 11, total: 14, slaHealth: "Human-Reviewed", color: "bg-amber-600" },
+      { name: "Campus IT & Hostel Maintenance", resolved: 35, total: 38, slaHealth: "92% On-Time", color: "bg-[#0F3D2E]" }
+    ];
+
+    const state = {
+      lang: "en", route: "home", mode: "district", filter: "all", loginRole: "citizen",
+      user: null, tickets: [...INITIAL_TICKETS], selectedTrackId: "STR-2026-841",
+      isListening: false, voiceTimer: null
+    };
+
+    const $ = (s) => document.querySelector(s);
+    const $$ = (s) => document.querySelectorAll(s);
+    function t(key) { return (I18N[state.lang] && I18N[state.lang][key]) || I18N.en[key] || key; }
+
+    function showToast(msg) {
+      const toast = $("#toast");
+      $("#toast-msg").textContent = msg;
+      toast.classList.remove("hidden");
+      clearTimeout(toast._t);
+      toast._t = setTimeout(() => toast.classList.add("hidden"), 3200);
+    }
+
+    function analyzeComplaint(text, mode, isAnon) {
+      const lower = text.toLowerCase();
+      const hasDevanagari = /[\u0900-\u097F]/.test(text);
+      let detectedLang = "EN";
+      if (hasDevanagari) {
+        const mrMarkers = ["आहे", "नाही", "तक्रार", "पाणी", "प्रभाग", "खड्डा", "वसतिगृह", "शिष्यवृत्ती", "लाच", "मध्ये"];
+        detectedLang = mrMarkers.some(w => text.includes(w)) ? "मराठी" : "हिन्दी";
+      }
+      const sensitiveKw = ["bribe", "threat", "harass", "ragging", "assault", "abuse", "लाच", "धमकी", "रॅगिंग", "दमदाटी", "रिश्वत", "धमकाया", "रैगिंग"];
+      const isSensitive = sensitiveKw.some(k => lower.includes(k) || text.includes(k));
+      const dupKw = ["pothole", "bus stand", "station road", "खड्डा", "बस स्टँड", "स्टेशन रोड", "गड्ढा", "बस स्टैंड"];
+      const isDuplicate = dupKw.some(k => lower.includes(k) || text.includes(k));
+
+      let dept = mode === "district" ? "General Municipal Administration" : "Student Affairs & Grievance Cell";
+      let urgency = "Medium", confidence = 89, sla = "48 hrs", delayNote = "Low delay risk";
+
+      if (isSensitive) {
+        dept = mode === "district" ? "Vigilance & Anti-Corruption Cell" : "Anti-Ragging Committee & Dean";
+        urgency = "Critical"; confidence = 78;
+        sla = mode === "district" ? "24 hrs (Human Esc.)" : "4 hrs (Zero-Tolerance)";
+        delayNote = "Held for mandatory human review";
+      } else if (/(water|sewage|drain|tap|पाणी|गटार|नळ|पानी|नाले)/i.test(text)) {
+        dept = "Water Supply & Public Health"; urgency = "High"; confidence = 95; sla = "18 hrs"; delayNote = "Fast-track health SLA";
+      } else if (isDuplicate) {
+        dept = "Public Works (PWD Roads)"; urgency = "Medium"; confidence = 93; sla = "36 hrs (Clustered)"; delayNote = "Medium (Asphalt batching)";
+      } else if (/(wifi|power|electricity|hostel|exam|वीज|वाय-फाय|वसतिगृह|बिजली|हॉस्टल)/i.test(text)) {
+        dept = "Campus IT & Hostel Maintenance"; urgency = "High"; confidence = 91; sla = "12 hrs"; delayNote = "Low (Exam-week priority)";
+      } else if (/(scholarship|fee|stipend|शिष्यवृत्ती|छात्रवृत्ति)/i.test(text)) {
+        dept = "Accounts & Scholarship Cell"; urgency = "Medium"; confidence = 84; sla = "72 hrs"; delayNote = "High delay risk (Bank queue)";
+      }
+
+      const duplicateNote = isDuplicate
+        ? "93% semantic match with active ticket #STR-2026-835. Auto-merging into existing cluster."
+        : "No active duplicate found. Precedent #STR-2026-790 (86% similar) resolved in 22 hrs.";
+
+      const policyNote = isSensitive
+        ? "Sensitivity Guardrail Triggered: PII auto-redacted; routed to Human Officer review due to high risk."
+        : isAnon ? "Privacy Rule: Complainant PII masked before departmental dispatch."
+        : "Standard Policy Check Passed: Eligible for autonomous departmental routing & SMS alert.";
+
+      const needsHuman = isSensitive || confidence < 80;
+      const status = needsHuman ? "review" : (isDuplicate ? "duplicate" : "auto");
+      return { detectedLang, dept, urgency, confidence, sla, delayNote, duplicateNote, policyNote, needsHuman, status };
+    }
+
+    function navigate(route) {
+      const valid = ["home", "submit", "track", "dashboard", "login"];
+      state.route = valid.includes(route) ? route : "home";
+      valid.forEach(r => {
+        const el = $(`#page-${r}`);
+        if (r === state.route) el.classList.remove("hidden"); else el.classList.add("hidden");
+      });
+      $("#mobile-nav").classList.add("hidden");
+      updateNavStyles();
+      if (state.route === "track") renderTrackDetail();
+      if (state.route === "dashboard") renderDashboard();
+      if (window.lucide) lucide.createIcons();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function updateNavStyles() {
+      $$(".nav-link").forEach(a => {
+        const active = a.dataset.route === state.route;
+        a.className = a.closest("#mobile-nav")
+          ? `nav-link block px-3 py-2 rounded-lg text-sm font-medium ${active ? "bg-[#0F3D2E] text-[#FAF8F4]" : "text-stone-700"}`
+          : `nav-link px-3.5 py-2 rounded-lg text-sm font-medium transition-colors flex items-center gap-2 ${active ? "bg-[#0F3D2E] text-[#FAF8F4]" : "text-stone-700 hover:bg-stone-200/70"}`;
+      });
+
+      $$(".lang-btn").forEach(btn => {
+        const active = btn.dataset.lang === state.lang;
+        btn.className = `lang-btn px-1.5 sm:px-2.5 py-1 rounded-md text-[11px] sm:text-xs font-semibold transition-all ${active ? "bg-white text-[#141815] shadow-sm" : "text-stone-600 hover:text-[#141815]"}`;
+      });
+
+      $$(".mode-btn").forEach(btn => {
+        const active = btn.dataset.mode === state.mode;
+        btn.className = `mode-btn px-3 py-1.5 rounded-md text-xs font-semibold transition-all flex items-center gap-1.5 ${active ? "bg-[#0F3D2E] text-[#FAF8F4]" : "text-stone-600 hover:text-[#141815]"}`;
+      });
+
+      $$(".filter-btn").forEach(btn => {
+        const active = btn.dataset.filter === state.filter;
+        btn.className = `filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${active ? "bg-[#0F3D2E] text-[#FAF8F4]" : "bg-stone-100 text-stone-700 hover:bg-stone-200"}`;
+      });
+
+      $$(".role-tab").forEach(btn => {
+        const active = btn.dataset.role === state.loginRole;
+        btn.className = `role-tab flex-1 py-2 rounded-md text-xs font-semibold transition-all ${active ? "bg-[#0F3D2E] text-[#FAF8F4]" : "text-stone-600"}`;
+      });
+
+      $("#nav-review-badge").textContent = state.tickets.filter(x => x.status === "review").length;
+    }
+
+    function applyTranslations() {
+      $$("[data-i18n]").forEach(el => { el.textContent = t(el.dataset.i18n); });
+      $$("[data-i18n-placeholder]").forEach(el => { el.placeholder = t(el.dataset.i18nPlaceholder); });
+      if (state.user) $("#header-login-text").textContent = state.user.label;
+      renderSamples(); renderLiveAI(); renderTrackDetail(); renderDashboard(); updateLoginLabels(); updateNavStyles();
+    }
+
+    function renderSamples() {
+      const list = SAMPLES[state.mode][state.lang] || SAMPLES[state.mode].en;
+      const container = $("#sample-chips");
+      container.innerHTML = "";
+      list.forEach(item => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "px-3 py-1.5 rounded-lg text-xs font-medium bg-[#FAF8F4] hover:bg-[#0F3D2E] hover:text-[#FAF8F4] text-stone-700 border border-stone-300 transition-colors";
+        btn.textContent = item.label;
+        btn.addEventListener("click", () => {
+          $("#input-location").value = item.location;
+          $("#input-text").value = item.text;
+          renderLiveAI();
+        });
+        container.appendChild(btn);
+      });
+    }
+
+    function renderLiveAI() {
+      const text = $("#input-text").value.trim();
+      if (text.length < 8) {
+        $("#ai-empty").classList.remove("hidden"); $("#ai-results").classList.add("hidden");
+        $("#ai-lang-pill").textContent = "--"; return;
+      }
+      const res = analyzeComplaint(text, state.mode, $("#input-anon").checked);
+      $("#ai-empty").classList.add("hidden"); $("#ai-results").classList.remove("hidden");
+      $("#ai-lang-pill").textContent = res.detectedLang;
+      $("#ai-dept").textContent = res.dept;
+      $("#ai-confidence").textContent = `${res.confidence}% CONF.`;
+
+      const urgEl = $("#ai-urgency");
+      urgEl.textContent = res.urgency.toUpperCase();
+      urgEl.className = `font-mono-code px-2 py-0.5 rounded text-[10px] font-bold ${
+        res.urgency === "Critical" ? "bg-[#D95D39] text-white" :
+        res.urgency === "High" ? "bg-amber-200 text-amber-900" : "bg-stone-200 text-stone-800"
+      }`;
+
+      $("#ai-dup-box").className = `p-3.5 rounded-lg border space-y-1 ${res.status === "duplicate" ? "bg-stone-100 border-stone-400 text-[#141815]" : "bg-[#FAF8F4] border-stone-300 text-stone-700"}`;
+      $("#ai-dup-text").textContent = res.duplicateNote;
+
+      $("#ai-policy-box").className = `p-3.5 rounded-lg border space-y-1 ${res.needsHuman ? "bg-amber-50 border-amber-400 text-amber-950" : "bg-emerald-50 border-emerald-300 text-emerald-950"}`;
+      $("#ai-policy-text").textContent = res.policyNote;
+
+      $("#ai-sla-text").textContent = `${res.sla} · ${res.delayNote}`;
+      const execEl = $("#ai-exec-mode");
+      execEl.textContent = res.needsHuman ? t("exec_human") : t("exec_auto");
+      execEl.className = `text-xs font-bold mt-0.5 ${res.needsHuman ? "text-[#D95D39]" : "text-[#0F3D2E]"}`;
+    }
+
+    function statusBadgeHTML(status) {
+      const map = {
+        review: { cls: "bg-[#D95D39] text-white", key: "status_review" },
+        auto: { cls: "bg-[#0F3D2E] text-[#FAF8F4]", key: "status_auto" },
+        duplicate: { cls: "bg-stone-200 text-stone-800", key: "status_dup" },
+        resolved: { cls: "bg-emerald-100 text-emerald-900", key: "status_resolved" }
+      };
+      const cfg = map[status] || map.auto;
+      return `<span class="font-mono-code inline-flex items-center px-2 py-0.5 rounded text-[11px] font-semibold ${cfg.cls}">${t(cfg.key)}</span>`;
+    }
+
+    function renderTrackDetail() {
+      const chips = $("#track-quick-chips");
+      chips.innerHTML = "";
+      state.tickets.slice(0, 5).forEach(tk => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = `font-mono-code px-2.5 py-1 rounded-md text-xs font-semibold border transition-colors ${
+          tk.id === state.selectedTrackId ? "bg-[#0F3D2E] text-[#FAF8F4] border-[#0F3D2E]" : "bg-[#FAF8F4] text-stone-700 border-stone-300 hover:bg-stone-200"
+        }`;
+        b.textContent = tk.id;
+        b.addEventListener("click", () => {
+          state.selectedTrackId = tk.id; $("#track-input").value = tk.id; renderTrackDetail();
+        });
+        chips.appendChild(b);
+      });
+
+      const tk = state.tickets.find(x => x.id.toUpperCase() === state.selectedTrackId.toUpperCase());
+      const box = $("#track-detail");
+      if (!tk) { box.innerHTML = `<p class="text-sm text-stone-500 py-6 text-center">${t("not_found")}</p>`; return; }
+
+      const stages = ["Submitted", "AI Triaged", tk.needsHuman ? "Human Review" : "Dept. Active", "Resolved"];
+      const currentStage = tk.status === "resolved" ? 4 : tk.stage;
+
+      box.innerHTML = `
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-stone-200 pb-4">
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="font-mono-code text-sm font-bold text-[#0F3D2E]">${tk.id}</span>
+              ${statusBadgeHTML(tk.status)}
+              <span class="font-mono-code px-2 py-0.5 rounded text-[11px] font-semibold bg-stone-100 text-stone-700 border border-stone-300">${tk.detectedLang}</span>
+            </div>
+            <p class="font-serif-display text-lg font-bold text-[#141815] mt-1.5">${tk.dept}</p>
+            <p class="text-xs text-stone-500">${tk.name} · ${tk.location}</p>
+          </div>
+          <div class="sm:text-right">
+            <p class="font-mono-code text-[10px] text-stone-400 uppercase font-semibold">${t("ai_sla_title")}</p>
+            <p class="text-sm font-bold text-[#141815]">${tk.sla}</p>
+          </div>
+        </div>
+
+        <div class="py-5 border-b border-stone-200">
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-2">
+            ${stages.map((label, idx) => {
+              const stepNum = idx + 1;
+              const done = stepNum <= currentStage;
+              return `
+                <div class="space-y-1.5">
+                  <div class="h-2 rounded-full ${done ? "bg-[#0F3D2E]" : "bg-stone-200"}"></div>
+                  <p class="font-mono-code text-[11px] font-semibold ${done ? "text-[#0F3D2E]" : "text-stone-400"}">${stepNum}. ${label}</p>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        </div>
+
+        <div class="py-4 space-y-3">
+          <p class="text-sm text-[#141815] bg-[#FAF8F4] p-4 rounded-lg border border-stone-300 italic">"${tk.text}"</p>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+            <div class="p-3.5 rounded-lg bg-[#FAF8F4] border border-stone-300">
+              <span class="font-mono-code text-[10px] uppercase font-bold text-stone-600 block mb-1">${t("ai_dup_title")}</span>
+              <span class="text-stone-700">${tk.duplicateNote}</span>
+            </div>
+            <div class="p-3.5 rounded-lg bg-[#FAF8F4] border border-stone-300">
+              <span class="font-mono-code text-[10px] uppercase font-bold text-stone-600 block mb-1">${t("ai_policy_title")}</span>
+              <span class="text-stone-700">${tk.policyNote}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="border-t border-stone-200 pt-4">
+          <p class="font-mono-code text-[11px] font-semibold uppercase tracking-wider text-stone-500 mb-2.5">Agentic Audit Log</p>
+          <ul class="space-y-2 font-mono-code text-xs text-stone-700">
+            ${tk.timeline.map(step => `<li class="flex items-start gap-2.5"><span class="text-[#D95D39]">▸</span><span>${step}</span></li>`).join("")}
+          </ul>
+        </div>
+      `;
+    }
+
+    function renderDashboard() {
+      $("#kpi-total").textContent = state.tickets.length;
+      $("#kpi-auto").textContent = state.tickets.filter(x => x.status === "auto" || x.status === "resolved").length;
+      $("#kpi-review").textContent = state.tickets.filter(x => x.status === "review").length;
+      $("#kpi-dup").textContent = state.tickets.filter(x => x.status === "duplicate").length;
+
+      $("#dept-progress-bars").innerHTML = DEPT_PROGRESS.map(d => {
+        const pct = Math.round((d.resolved / d.total) * 100);
+        return `
+          <div class="p-4 rounded-lg bg-[#FAF8F4] border border-stone-300 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold text-[#141815]">${d.name}</span>
+              <span class="font-mono-code text-[11px] font-semibold text-stone-600">${d.resolved}/${d.total} (${pct}%)</span>
+            </div>
+            <div class="w-full h-2 bg-stone-200 rounded-full overflow-hidden">
+              <div class="h-full ${d.color} rounded-full" style="width: ${pct}%"></div>
+            </div>
+            <p class="font-mono-code text-[11px] text-stone-500">${d.slaHealth}</p>
+          </div>
+        `;
+      }).join("");
+
+      const filtered = state.tickets.filter(tk => state.filter === "all" || tk.status === state.filter);
+      const list = $("#queue-list");
+      list.innerHTML = "";
+      filtered.forEach(tk => {
+        const card = document.createElement("div");
+        card.className = "p-4 rounded-lg border border-stone-300 hover:border-[#0F3D2E] bg-[#FAF8F4]/50 transition-colors flex flex-col md:flex-row md:items-center justify-between gap-4";
+        card.innerHTML = `
+          <div class="space-y-1 min-w-0">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="font-mono-code text-xs font-bold text-[#0F3D2E]">${tk.id}</span>
+              ${statusBadgeHTML(tk.status)}
+              <span class="font-mono-code px-2 py-0.5 rounded text-[10px] font-semibold bg-stone-200 text-stone-700">${tk.detectedLang}</span>
+              <span class="text-xs text-stone-500">${tk.location}</span>
+            </div>
+            <p class="text-sm font-bold text-[#141815] truncate">${tk.dept}</p>
+            <p class="text-xs text-stone-600 line-clamp-2">${tk.text}</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            ${tk.status === "review" ? `<button type="button" data-action="approve" data-id="${tk.id}" class="px-3 py-1.5 rounded-md text-xs font-semibold bg-[#D95D39] hover:bg-[#c24e2c] text-white transition-colors">${t("approve_btn")}</button>` : ""}
+            ${tk.status !== "resolved" ? `<button type="button" data-action="resolve" data-id="${tk.id}" class="px-3 py-1.5 rounded-md text-xs font-semibold bg-[#0F3D2E] hover:bg-[#0a2b20] text-[#FAF8F4] transition-colors">${t("resolve_btn")}</button>` : ""}
+            <button type="button" data-action="inspect" data-id="${tk.id}" class="px-3 py-1.5 rounded-md text-xs font-semibold bg-white hover:bg-stone-100 text-stone-700 border border-stone-300 transition-colors">${t("view_btn")}</button>
+          </div>
+        `;
+        list.appendChild(card);
+      });
+      updateNavStyles();
+    }
+
+    function updateLoginLabels() {
+      const isOfficer = state.loginRole === "officer";
+      $("#login-id-label").textContent = isOfficer ? t("login_officer_id") : t("login_phone");
+      $("#login-id").placeholder = isOfficer ? "OFFICER-MH-104" : "+91 98XXX XXXXX";
+      $("#login-secret-label").textContent = isOfficer ? t("login_pass") : t("login_otp");
+    }
+
+    // Event Listeners
+    document.addEventListener("click", (e) => {
+      const link = e.target.closest("[data-route]");
+      if (link) { e.preventDefault(); navigate(link.dataset.route); }
+    });
+    $("#mobile-menu-btn").addEventListener("click", () => $("#mobile-nav").classList.toggle("hidden"));
+    $$(".lang-btn").forEach(btn => btn.addEventListener("click", () => { state.lang = btn.dataset.lang; applyTranslations(); }));
+    $$(".mode-btn").forEach(btn => btn.addEventListener("click", () => { state.mode = btn.dataset.mode; renderSamples(); renderLiveAI(); updateNavStyles(); }));
+    $$(".filter-btn").forEach(btn => btn.addEventListener("click", () => { state.filter = btn.dataset.filter; renderDashboard(); }));
+    $$(".role-tab").forEach(btn => btn.addEventListener("click", () => { state.loginRole = btn.dataset.role; updateLoginLabels(); updateNavStyles(); }));
+    $("#input-text").addEventListener("input", renderLiveAI);
+    $("#input-anon").addEventListener("change", renderLiveAI);
+
+    $("#voice-btn").addEventListener("click", () => {
+      if (state.isListening) {
+        clearTimeout(state.voiceTimer); state.isListening = false;
+        $("#voice-status").classList.add("hidden"); $("#voice-btn").classList.remove("pulse-ring");
+        $("#voice-btn-text").textContent = t("btn_voice"); return;
+      }
+      state.isListening = true;
+      $("#voice-status").classList.remove("hidden"); $("#voice-btn").classList.add("pulse-ring");
+      $("#voice-btn-text").textContent = t("btn_voice_stop");
+      const pick = (SAMPLES[state.mode][state.lang] || SAMPLES[state.mode].en)[0];
+      state.voiceTimer = setTimeout(() => {
+        $("#input-location").value = pick.location; $("#input-text").value = pick.text;
+        state.isListening = false; $("#voice-status").classList.add("hidden");
+        $("#voice-btn").classList.remove("pulse-ring"); $("#voice-btn-text").textContent = t("btn_voice");
+        renderLiveAI();
+      }, 1200);
+    });
+
+    $("#grievance-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const text = $("#input-text").value.trim();
+      if (text.length < 8) { $("#input-text").focus(); return; }
+      const isAnon = $("#input-anon").checked;
+      const res = analyzeComplaint(text, state.mode, isAnon);
+      const newId = `STR-2026-${845 + state.tickets.length}`;
+      const nowTime = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+
+      state.tickets.unshift({
+        id: newId, mode: state.mode,
+        name: (isAnon || res.needsHuman) ? "[Redacted — Privacy Rule]" : ($("#input-name").value.trim() || "Citizen"),
+        location: $("#input-location").value.trim() || "Unspecified Ward",
+        text, detectedLang: res.detectedLang, dept: res.dept, urgency: res.urgency, confidence: res.confidence,
+        sla: res.sla, stage: res.needsHuman ? 2 : 3, duplicateNote: res.duplicateNote, policyNote: res.policyNote,
+        status: res.status, needsHuman: res.needsHuman,
+        timeline: [
+          `${nowTime} — Parsed in ${res.detectedLang}; confidence ${res.confidence}%.`,
+          `${nowTime} — ${res.duplicateNote}`,
+          `${nowTime} — ${res.needsHuman ? "Held for Nodal Officer human review." : `Auto-routed to ${res.dept} & SMS sent.`}`
+        ]
+      });
+      state.selectedTrackId = newId; $("#track-input").value = newId;
+      $("#grievance-form").reset(); renderLiveAI();
+      showToast(`${t("toast_submitted")} (${newId})`);
+      navigate("track");
+    });
+
+    $("#track-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const val = $("#track-input").value.trim();
+      if (val) state.selectedTrackId = val;
+      renderTrackDetail();
+    });
+
+    $("#queue-list").addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-action]");
+      if (!btn) return;
+      const tk = state.tickets.find(x => x.id === btn.dataset.id);
+      if (!tk) return;
+      const nowTime = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+      if (btn.dataset.action === "approve") {
+        tk.status = "auto"; tk.needsHuman = false; tk.stage = 3;
+        tk.timeline.push(`${nowTime} — Nodal Officer approved & dispatched to ${tk.dept}.`);
+        showToast(t("toast_approved")); renderDashboard();
+      } else if (btn.dataset.action === "resolve") {
+        tk.status = "resolved"; tk.needsHuman = false; tk.stage = 4;
+        tk.timeline.push(`${nowTime} — Marked Resolved; closure notification sent.`);
+        showToast(t("toast_resolved")); renderDashboard();
+      } else if (btn.dataset.action === "inspect") {
+        state.selectedTrackId = tk.id; $("#track-input").value = tk.id; navigate("track");
+      }
+    });
+
+    $("#export-csv-btn").addEventListener("click", () => {
+      const headers = ["ID", "Mode", "Language", "Department", "Urgency", "Status", "SLA", "Location"];
+      const rows = state.tickets.map(tk => [tk.id, tk.mode, tk.detectedLang, `"${tk.dept}"`, tk.urgency, tk.status, `"${tk.sla}"`, `"${tk.location}"`].join(","));
+      const blob = new Blob([[headers.join(","), ...rows].join("\n")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a"); a.href = url; a.download = "sutra_queue.csv";
+      document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
+      showToast(t("toast_exported"));
+    });
+
+    function completeLogin(role, label, dest) {
+      state.user = { role, label };
+      $("#header-login-text").textContent = label;
+      $("#officer-session-pill").textContent = role === "officer" ? `Signed in: ${label}` : "Public View";
+      showToast(t("toast_login")); navigate(dest);
+    }
+
+    $("#login-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const id = $("#login-id").value.trim() || (state.loginRole === "officer" ? "Nodal Officer" : "Citizen");
+      completeLogin(state.loginRole, id, state.loginRole === "officer" ? "dashboard" : "submit");
+    });
+    $("#demo-citizen-btn").addEventListener("click", () => completeLogin("citizen", "Aarav K.", "submit"));
+    $("#demo-officer-btn").addEventListener("click", () => completeLogin("officer", "Officer MH-104", "dashboard"));
+
+    window.addEventListener("DOMContentLoaded", () => {
+      applyTranslations(); navigate("home"); if (window.lucide) lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
